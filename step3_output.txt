@@ -1,0 +1,143 @@
+
+A. Drive-mass law from catalogue actuators
+------------------------------------------
+m = 0.194 * T_rated^0.450  [kg, N m]; scatter x/ 1.19 (1 sigma), 14 actuators 1.3-74 N m
+     5 N m -> 0.40 kg
+    20 N m -> 0.75 kg
+    50 N m -> 1.13 kg
+   100 N m -> 1.54 kg
+
+B. Dynamics code vs independent constructions (layout A, 2 kg payload)
+----------------------------------------------------------------------
+M from RNEA vs from Jacobians (200 q): max rel. error 4.8e-16
+gravity RNEA vs -dV/dq finite diff:     max error 1.1e-08 N m
+tool wrench RNEA vs J^T [F; M]:          max error 2.8e-14 N m
+power balance pick->stow (9.46 s): work 29.5591 J vs dT+dV 29.5591 J (diff 3.8e-11 J, trapezoid quadrature on a 2 ms grid)
+
+C/D. Static worst case + drive sizing, layout A_at_joints
+---------------------------------------------------------
+  it 0: arm 6.681 kg | rated torque needed   31.8   63.7   39.3    6.4    6.4    4.5
+  it 1: arm 7.012 kg | rated torque needed   33.1   66.1   39.9    6.5    6.5    4.5
+  it 2: arm 7.060 kg | rated torque needed   33.1   66.2   39.9    6.5    6.5    4.5
+  it 3: arm 7.061 kg | rated torque needed   33.1   66.2   39.9    6.5    6.5    4.5
+worst static |tau| [N m]   J1     J2     J3     J4     J5     J6
+  carry 2 kg, tilt 30    22.1   44.1   21.1    4.3    4.3    0.0
+  push 50 N / 3 N m      17.7   41.0   26.6    3.1    0.8    3.0
+hand calc (straight horizontal arm): J1 = sin30*g*sum(m x) = 22.1, J2 = 44.1, J3 = 21.1, J5 = 4.3 N m
+  search/hand: J1 1.0000, J2 1.0000, J3 1.0000, J5 1.0000
+  worst J2 pose q = [  0. -30.  -0.   0.   0.   0.] deg
+mass budget (A_at_joints):
+  drives           4.51 kg
+  structure        1.46 kg
+  cables upper     0.15 kg
+  cables fore      0.15 kg
+  gripper          0.80 kg
+  TOTAL arm        7.06 kg   (target 8.0, max 9.0; law scatter x/1.19 -> 6.35..7.90 kg)
+  drive masses [kg]: 0.93 1.28 1.02 0.45 0.45 0.38
+
+C/D. Static worst case + drive sizing, layout B_motors_back
+-----------------------------------------------------------
+  it 0: arm 6.921 kg | rated torque needed   30.0   60.0   37.3    6.3    6.3    4.5
+  it 1: arm 7.166 kg | rated torque needed   30.8   61.7   37.7    6.4    6.4    4.5
+  it 2: arm 7.197 kg | rated torque needed   30.8   61.7   37.7    6.4    6.4    4.5
+  it 3: arm 7.198 kg | rated torque needed   30.8   61.7   37.7    6.4    6.4    4.5
+worst static |tau| [N m]   J1     J2     J3     J4     J5     J6
+  carry 2 kg, tilt 30    20.6   41.1   19.0    4.2    4.2    0.0
+  push 50 N / 3 N m      16.5   38.9   25.1    3.1    0.7    3.0
+hand calc (straight horizontal arm): J1 = sin30*g*sum(m x) = 20.6, J2 = 41.1, J3 = 19.0, J5 = 4.2 N m
+  search/hand: J1 1.0000, J2 1.0000, J3 1.0000, J5 1.0000
+  worst J2 pose q = [  0. -30.  -0.   0.  -0.   0.] deg
+mass budget (B_motors_back):
+  drives           4.40 kg
+  structure        1.46 kg
+  cables upper     0.15 kg
+  cables fore      0.15 kg
+  gripper          0.80 kg
+  transmission     0.24 kg
+  TOTAL arm        7.20 kg   (target 8.0, max 9.0; law scatter x/1.19 -> 6.51..8.02 kg)
+  drive masses [kg]: 0.91 1.24 0.99 0.44 0.44 0.38
+
+C/D. Static worst case + drive sizing, layout C_parallelogram
+-------------------------------------------------------------
+  it 0: arm 7.081 kg | rated torque needed   28.9   47.1   37.3    6.3    6.3    4.5
+  it 1: arm 7.185 kg | rated torque needed   29.6   47.9   37.7    6.4    6.4    4.5
+  it 2: arm 7.208 kg | rated torque needed   29.6   47.9   37.7    6.4    6.4    4.5
+worst static |tau| [N m]   J1     J2     J3     J4     J5     J6
+  carry 2 kg, tilt 30    19.7   20.4   19.0    4.2    4.2    0.0
+  push 50 N / 3 N m      15.9   32.0   25.1    3.1    0.7    3.0
+hand calc (straight horizontal arm): J1 = sin30*g*sum(m x) = 19.7, J2 = 20.4, J3 = 19.0, J5 = 4.2 N m  [C: J2 = g(sum_link2 m x + a2 sum_forearm m)]
+  search/hand: J1 1.0000, J2 1.0000, J3 1.0000, J5 1.0000
+  worst J2 pose q = [  0.  -30.   -0.   -0.   92.8   0. ] deg
+mass budget (C_parallelogram):
+  drives           4.25 kg
+  structure        1.46 kg
+  cables upper     0.15 kg
+  cables fore      0.15 kg
+  gripper          0.80 kg
+  J3 parallelogram rod   0.16 kg
+  J3 crank         0.08 kg
+  transmission     0.16 kg
+  TOTAL arm        7.21 kg   (target 8.0, max 9.0; law scatter x/1.19 -> 6.54..8.00 kg)
+  drive masses [kg]: 0.89 1.10 0.99 0.44 0.44 0.38
+
+E. Dynamic torques, layout A_at_joints
+--------------------------------------
+pick -> stow (2 kg)     9.46 s | max |tau|    0.4   33.0   14.2    0.0    0.8    0.0 | inertial part  0.39  0.16  0.34  0.05  0.09  0.00
+stow -> pick (empty)    9.46 s | max |tau|    0.2   20.5    7.8    0.0    0.1    0.0 | inertial part  0.24  0.11  0.15  0.01  0.02  0.00
+panel corner->corner    2.60 s | max |tau|    0.8   20.1    7.6    0.1    0.5    0.0 | inertial part  0.81  0.80  0.58  0.02  0.03  0.00
+full reach, all joints at a_max, J1 at v_max, tilt 30: |tau|   26.2   45.2   22.2    0.0    4.6    0.0  (static same pose  22.1  38.2  18.2   0.0   3.7   0.0)
+  of which reflected rotor inertia N^2 Jm a:  0.31  0.31  0.31  0.03  0.03  0.03
+  inertia about J1 at full reach (links only) 3.642 kg m^2
+requirement for step 4 (actuator coordinates):
+  act  rated N m (1.5 x static)  peak N m (static + inertial)  max speed rpm (task moves)  power W
+  J1        33.1                      26.2                    5.00        13.7
+  J2        66.2                      51.1                    3.26        17.5
+  J3        39.9                      30.6                    4.38        14.0
+  J4         6.5                       4.4                    2.56         1.2
+  J5         6.5                       5.2                    8.85         4.8
+  J6         4.5                       3.0                    0.89         0.3
+
+E. Dynamic torques, layout B_motors_back
+----------------------------------------
+pick -> stow (2 kg)     9.46 s | max |tau|    0.4   30.9   12.5    0.0    0.7    0.0 | inertial part  0.36  0.14  0.30  0.05  0.09  0.00
+stow -> pick (empty)    9.46 s | max |tau|    0.2   18.4    6.1    0.0    0.1    0.0 | inertial part  0.21  0.10  0.12  0.01  0.01  0.00
+panel corner->corner    2.60 s | max |tau|    0.7   17.7    6.0    0.1    0.5    0.0 | inertial part  0.70  0.66  0.47  0.02  0.02  0.00
+full reach, all joints at a_max, J1 at v_max, tilt 30: |tau|   24.4   42.1   20.1    0.0    4.5    0.0  (static same pose  20.6  35.6  16.5   0.0   3.7   0.0)
+  of which reflected rotor inertia N^2 Jm a:  0.31  0.31  0.31  0.03  0.03  0.03
+  inertia about J1 at full reach (links only) 3.326 kg m^2
+requirement for step 4 (actuator coordinates):
+  act  rated N m (1.5 x static)  peak N m (static + inertial)  max speed rpm (task moves)  power W
+  J1        30.8                      24.4                    5.00        12.8
+  J2        61.7                      47.6                    3.26        16.3
+  J3        37.7                      28.7                    4.38        13.2
+  J4         6.4                       4.3                    2.56         1.1
+  J5         6.4                       5.1                    8.85         4.7
+  J6         4.5                       3.0                    0.89         0.3
+
+E. Dynamic torques, layout C_parallelogram
+------------------------------------------
+pick -> stow (2 kg)     9.46 s | max |tau|    0.3   20.5   12.5    0.0    0.7    0.0 | inertial part  0.35  0.20  0.30  0.05  0.09  0.00
+stow -> pick (empty)    9.46 s | max |tau|    0.2   12.8    6.1    0.0    0.1    0.0 | inertial part  0.20  0.12  0.12  0.01  0.01  0.00
+panel corner->corner    2.60 s | max |tau|    0.7   12.6    6.0    0.1    0.5    0.0 | inertial part  0.68  0.25  0.47  0.02  0.02  0.00
+full reach, all joints at a_max, J1 at v_max, tilt 30: |tau|   23.4   20.4   20.1    0.0    4.5    0.0  (static same pose  19.7  17.6  16.5   0.0   3.7   0.0)
+  of which reflected rotor inertia N^2 Jm a:  0.31  0.31  0.31  0.03  0.03  0.03
+  inertia about J1 at full reach (links only) 3.267 kg m^2
+requirement for step 4 (actuator coordinates):
+  act  rated N m (1.5 x static)  peak N m (static + inertial)  max speed rpm (task moves)  power W
+  J1        29.6                      23.4                    5.00        12.3
+  J2        47.9                      34.7                    3.26        11.9
+  J3        37.7                      28.8                    7.65        23.0
+  J4         6.4                       4.3                    2.56         1.1
+  J5         6.4                       5.1                    8.85         4.7
+  J6         4.5                       3.0                    0.89         0.3
+
+F. Plausibility: same model with Scorpio geometry and payload
+-------------------------------------------------------------
+our model with Scorpio's published drive torques -> arm mass 8.3 kg (published < 13 kg)
+static straight-arm torques: our masses (8.3 kg) | self-weight scaled x1.56 to 13 kg | published
+  J2 shoulder (B)    89.1 |  106.7 |  106.9  (scaled/published 0.998)
+  J3 elbow (C)       50.0 |   57.2 |   53.6  (scaled/published 1.067)
+  J5 wrist (E)       16.8 |   17.3 |   17.3  (scaled/published 1.001)
+  J1 base (A), 30 deg tilt: sin30 x J2 = 53.4 vs published 64.3 -- theirs is for MOVING the arm under tilt (adds acceleration/friction)
+
+figures in D:\Projects\rover-arm\figures, trajectories in D:\Projects\rover-arm\results

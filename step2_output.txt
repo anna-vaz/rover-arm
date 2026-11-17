@@ -1,7 +1,7 @@
 
 A. Link-length sweep (d1 = 0.12, d6 = tool 0.18 m fixed)
 --------------------------------------------------------
-189 of 961 designs feasible (105 s)
+189 of 961 designs feasible (108 s)
   minimum total: a2 = 0.37, d4 = 0.38, sum 0.75 m
 CHOSEN (min-sum + 2 cm margin per link): d1 = 0.12, a2 = 0.39, d4 = 0.40, d6 = 0.18 m
 reach mount->wrist centre (straight up/forward): 0.12 + 0.79; horizontal from shoulder 0.79 m vs step-1 R-02 >= 0.753 m from mount

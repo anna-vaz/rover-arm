@@ -10,8 +10,8 @@ Every result is checked against something independent: a hand calculation, a sec
 |---|---|---|---|
 | 1 | Requirements: ERC tasks, reach, payload, mass budget (cited) | `spec.py`, `step1_requirements.py`, [docs/01_requirements.md](docs/01_requirements.md) | ✅ done |
 | 2 | Kinematics: DH parameters, FK/IK, workspace vs targets, singularities | `kinematics.py`, `tasks.py`, `step2_kinematics.py`, [docs/02_kinematics.md](docs/02_kinematics.md) | ✅ done |
-| 3 | Joint torques and mass budget: static + dynamic, motors at the base vs at the joints | | ⏳ next |
-| 4 | Drivetrain trade study per joint; catalogue motors/gearboxes with margins | | |
+| 3 | Joint torques and mass budget: static + dynamic, motors at the base vs at the joints | `mass_model.py`, `dynamics.py`, `step3_torques.py`, [docs/03_torques_mass.md](docs/03_torques_mass.md) | ✅ done |
+| 4 | Drivetrain trade study per joint; catalogue motors/gearboxes with margins | | ⏳ next |
 | 5 | SOLIDWORKS CAD (built by Anna, guided step by step, model checked) | | |
 | 6 | Verification: link FEA, Motion Study torques vs step 3, URDF → ROS 2/Gazebo (optional) | | |
 
@@ -39,6 +39,20 @@ The wrist singularity (q5 = 0) lands on some ground and panel targets when the a
 
 ![workspace](figures/step2_workspace.png)
 
+## Step 3 results
+
+Recursive Newton–Euler dynamics, checked against an independently built mass matrix (5e-16), the potential-energy gradient (1e-8 N·m), Jᵀ F (3e-14) and an energy balance (4e-11 J). The drive mass comes from a law fitted to 14 catalogue actuators (m = 0.194·T^0.45). Drive masses and torques are iterated until they agree.
+
+| Layout | Shoulder rated torque | Arm mass |
+|---|---|---|
+| A: drives at the joints | 66 N·m | 7.06 kg |
+| B: motors moved back (belts carry speed) | 62 N·m | 7.20 kg |
+| C: elbow drive at the shoulder + parallelogram | **48 N·m** | 7.21 kg |
+
+Gravity under a 30° rover tilt sets the drive sizes. The inertial part is at most about 4 N·m at the required speeds, so holding without power matters more than speed. Run on Scorpio's geometry with the self-weight scaled to their 13 kg, the same model reproduces their published shoulder and wrist torques within 0.2 % (elbow +7 %).
+
+![torques](figures/step3_torques.png)
+
 ## Run
 
 ```bash
@@ -46,6 +60,7 @@ py -3.14 -m venv .venv
 .venv/Scripts/python.exe -m pip install --no-cache-dir -r requirements.txt
 .venv/Scripts/python.exe step1_requirements.py
 .venv/Scripts/python.exe step2_kinematics.py     # ~2.5 min
+.venv/Scripts/python.exe step3_torques.py        # ~7 min
 ```
 
 ERC documents are not redistributed here. See [references/README.md](references/README.md) for where to download them.
