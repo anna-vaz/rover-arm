@@ -1,0 +1,54 @@
+
+A. Link-length sweep (d1 = 0.12, d6 = tool 0.18 m fixed)
+--------------------------------------------------------
+189 of 961 designs feasible (105 s)
+  minimum total: a2 = 0.37, d4 = 0.38, sum 0.75 m
+CHOSEN (min-sum + 2 cm margin per link): d1 = 0.12, a2 = 0.39, d4 = 0.40, d6 = 0.18 m
+reach mount->wrist centre (straight up/forward): 0.12 + 0.79; horizontal from shoulder 0.79 m vs step-1 R-02 >= 0.753 m from mount
+
+B1. Forward kinematics vs hand-computed poses
+---------------------------------------------
+q = 0 (straight, forward)          FK [ 0.97 -0.    0.12]  hand [0.97 0.   0.12]  err 4.2e-17
+q2 = 90 (straight up)              FK [0.   0.   1.09]  hand [0.   0.   1.09]  err 9.5e-17
+q3 = -90 (forearm down)            FK [ 0.39 -0.   -0.46]  hand [ 0.39  0.   -0.46]  err 7.1e-17
+q1 = 90, q5 = 90 (left, tool up)   FK [0.   0.79 0.3 ]  hand [0.   0.79 0.3 ]  err 7.3e-17
+
+B2. Jacobian vs finite differences of FK (200 random q)
+-------------------------------------------------------
+max |J - J_fd| = 2.2e-10
+
+B3. Analytic IK round trip (10 000 random q)
+--------------------------------------------
+8 solutions per pose; max FK(IK(T)) - T = 3.9e-13; original q among them: 10000/10000
+
+B4. Closed-form det J vs numerical det (1000 random q)
+------------------------------------------------------
+det J = a2 d4 sin(q3) (a2 cos q2 + d4 cos(q2+q3)) sin(q5): max error / scale = 9.0e-16
+  -> elbow singular: q3 = 0 (arm straight); shoulder singular: wrist centre on the J1 axis; wrist singular: q5 = 0 (J4 and J6 aligned)
+
+B5. Analytic IK vs numerical DLS IK on every task target
+--------------------------------------------------------
+547 targets; numeric IK converged 1633/1641 runs; every converged answer equals one analytic branch: 1633/1633 (max diff 8.0e-09 rad)
+
+C. Per-task: feasible branches, singularity margins, dexterity
+--------------------------------------------------------------
+ground pick        n= 49 branches 2-2 | min|q3|  47.7 deg | min|sin q5| 0.01 | min wrist radius 0.250 m | 1/cond 0.002-0.109
+container          n=  3 branches 4-4 | min|q3| 113.2 deg | min|sin q5| 0.89 | min wrist radius 0.350 m | 1/cond 0.156-0.167
+panel (45-90 deg)  n=490 branches 2-4 | min|q3|  78.0 deg | min|sin q5| 0.03 | min wrist radius 0.220 m | 1/cond 0.007-0.143
+electromagnet      n=  5 branches 2-2 | min|q3|  42.3 deg | min|sin q5| 0.89 | min wrist radius 0.637 m | 1/cond 0.075-0.124
+
+C2. Same, allowing an approach-angle tolerance (task redundancy)
+----------------------------------------------------------------
+ground pick        tilt <= 20 deg | min|sin q5| 0.36 | 1/cond 0.089-0.140 | tilt used up to 20 deg
+container          tilt <= 20 deg | min|sin q5| 0.92 | 1/cond 0.172-0.177 | tilt used up to 20 deg
+panel (45-90 deg)  tilt <= 10 deg | min|sin q5| 0.28 | 1/cond 0.062-0.149 | tilt used up to 10 deg
+electromagnet      tilt <= 10 deg | min|sin q5| 0.94 | 1/cond 0.092-0.134 | tilt used up to 10 deg
+joint ranges used [deg]:
+  J1:  -180.0 ..   174.1   (limit -180 .. 180)
+  J2:   -15.1 ..   134.9   (limit -45 .. 135)
+  J3:  -147.6 ..   146.5   (limit -160 .. 160)
+  J4:  -180.0 ..   180.0   (limit -180 .. 180)
+  J5:  -117.7 ..   115.1   (limit -120 .. 120)
+  J6:  -180.0 ..   180.0   (limit -360 .. 360)
+
+figures written to D:\Projects\rover-arm\figures

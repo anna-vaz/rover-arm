@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
 from spec import ROVER, OBJ, PANEL, ARM, G, mass_points, MASS_LIMIT
+from tasks import all_targets, panel
 
 FIG = Path(__file__).parent / "figures"
 FIG.mkdir(exist_ok=True)
@@ -79,41 +80,14 @@ bumper_x = ROVER.base_setback
 tl = ARM.tool_len
 targets = {}   # name -> (grasp points Nx3, wrist centres Nx3)
 
-# (a) ground pick: probe / rock / Astro-Bio cup in front of the bumper,
-#     vertical top-down approach, grasp 30 mm above ground
-xs = np.linspace(bumper_x + 0.10, bumper_x + 0.40, 7)
-ys = np.linspace(-0.30, 0.30, 7)
-gp = np.array([[xx, yy, 0.03] for xx in xs for yy in ys])
-targets["ground pick"] = (gp, gp + [0, 0, tl])
-
-# (b) onboard container on the deck behind the base, vertical approach
-cp = np.array([[-0.35, yy, ROVER.deck_height + 0.15] for yy in (-0.15, 0.0, 0.15)])
-targets["container"] = (cp, cp + [0, 0, tl])
+for name, (p_, z_) in all_targets().items():
+    targets[name] = (p_, p_ - tl * z_)      # wrist centre = TCP - d6 * approach
 
 
-# (c) maintenance panel, face tilted th from horizontal, swept over the range
 def panel_points(th_deg, n_s=10, n_y=7):
-    th = np.radians(th_deg)
-    x0 = bumper_x + PANEL.standoff
-    s = np.linspace(0, PANEL.height, n_s)
-    y = np.linspace(-PANEL.width / 2, PANEL.width / 2, n_y)
-    pts = np.array([[x0 + si * np.cos(th), yi, PANEL.bottom_z + si * np.sin(th)]
-                    for si in s for yi in y])
-    n_out = np.array([-np.sin(th), 0.0, np.cos(th)])   # face normal, toward rover
-    return pts, pts + tl * n_out
+    p_, z_ = panel(th_deg, n_s, n_y)
+    return p_, p_ - tl * z_
 
-
-pan_p, pan_w = [], []
-for th in np.linspace(*PANEL.tilt_range_deg, 7):
-    p_, w_ = panel_points(th)
-    pan_p.append(p_), pan_w.append(w_)
-targets["panel (45-90 deg)"] = (np.vstack(pan_p), np.vstack(pan_w))
-
-# (d) electromagnet on the left side face (normal +y), sideways approach
-y_face = PANEL.width / 2 + 0.05
-mz = np.linspace(*PANEL.magnet_z, 5)
-mp = np.array([[bumper_x + PANEL.standoff + 0.10, y_face, zz] for zz in mz])
-targets["electromagnet"] = (mp, mp + [0, tl, 0])
 
 reach = {}
 for k, (p_, w_) in targets.items():

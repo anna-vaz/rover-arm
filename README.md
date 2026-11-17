@@ -9,8 +9,8 @@ Every result is checked against something independent: a hand calculation, a sec
 | # | Step | Main files | Status |
 |---|---|---|---|
 | 1 | Requirements: ERC tasks, reach, payload, mass budget (cited) | `spec.py`, `step1_requirements.py`, [docs/01_requirements.md](docs/01_requirements.md) | ✅ done |
-| 2 | Kinematics: DH parameters, FK/IK, workspace vs targets, singularities | | ⏳ next |
-| 3 | Joint torques and mass budget: static + dynamic, motors at the base vs at the joints | | |
+| 2 | Kinematics: DH parameters, FK/IK, workspace vs targets, singularities | `kinematics.py`, `tasks.py`, `step2_kinematics.py`, [docs/02_kinematics.md](docs/02_kinematics.md) | ✅ done |
+| 3 | Joint torques and mass budget: static + dynamic, motors at the base vs at the joints | | ⏳ next |
 | 4 | Drivetrain trade study per joint; catalogue motors/gearboxes with margins | | |
 | 5 | SOLIDWORKS CAD (built by Anna, guided step by step, model checked) | | |
 | 6 | Verification: link FEA, Motion Study torques vs step 3, URDF → ROS 2/Gazebo (optional) | | |
@@ -31,12 +31,21 @@ Full details, sources and the assumptions still to confirm are in [docs/01_requi
 
 ![task geometry](figures/step1_task_geometry.png)
 
+## Step 2 results
+
+6R arm with a spherical wrist and closed-form IK (8 branches). Links: **d1 0.12, a2 0.39, d4 0.40, tool 0.18 m**. These are the shortest lengths that reach all 547 task poses within the joint limits without hitting the rover, plus 2 cm per link. Checks: FK against hand-computed poses (1e-16), Jacobian against finite differences (2e-10), IK round trip on 10 000 poses (4e-13), det J closed form against numeric (9e-16), analytic IK against numeric DLS IK on every target (8e-9 rad).
+
+The wrist singularity (q5 = 0) lands on some ground and panel targets when the approach is exact. A 20° / 10° approach-angle tolerance lifts the worst 1/cond(J) from 0.002 to 0.06–0.09. See [docs/02_kinematics.md](docs/02_kinematics.md).
+
+![workspace](figures/step2_workspace.png)
+
 ## Run
 
 ```bash
 py -3.14 -m venv .venv
 .venv/Scripts/python.exe -m pip install --no-cache-dir -r requirements.txt
 .venv/Scripts/python.exe step1_requirements.py
+.venv/Scripts/python.exe step2_kinematics.py     # ~2.5 min
 ```
 
 ERC documents are not redistributed here. See [references/README.md](references/README.md) for where to download them.
