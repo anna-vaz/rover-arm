@@ -1,0 +1,114 @@
+{
+  "source": "concept layout (no CAD yet)",
+  "links": {
+    "L2_upper_arm": {
+      "fixture": "faces bolted to the J2 output (lug_J2 face at Z 35)",
+      "remote_load_point_mm": [
+        390.0,
+        120.0,
+        0.0
+      ],
+      "remote_load_face": "mount_J3 face at Z 35 (J3 stator seat)",
+      "remote_force_N": [
+        0.0,
+        -55.11,
+        0.0
+      ],
+      "remote_moment_Nm": [
+        -0.022,
+        0.0,
+        -24.588
+      ],
+      "remote_masses": [
+        {
+          "part": "harness_upper",
+          "mass": 0.15,
+          "com_mm": [
+            200.0,
+            120.0,
+            80.0
+          ]
+        },
+        {
+          "part": "J3_module",
+          "mass": 1.15,
+          "com_mm": [
+            390.0,
+            120.0,
+            5.0
+          ]
+        }
+      ],
+      "gravity": "-Y 9.81 m/s^2",
+      "expected_reaction_force_N": [
+        -0.0,
+        74.76,
+        -0.0
+      ],
+      "expected_reaction_moment_Nm": [
+        -0.6,
+        -0.0,
+        52.13
+      ],
+      "link_mass_kg": 2.003
+    },
+    "L3_forearm": {
+      "fixture": "faces bolted to the J3 output (lug_J3 face at Z -25)",
+      "remote_load_point_mm": [
+        790.0,
+        120.0,
+        0.0
+      ],
+      "remote_load_face": "mount_J4 flange face at X 660 (J4 stator seat)",
+      "remote_force_N": [
+        0.0,
+        -41.76,
+        0.0
+      ],
+      "remote_moment_Nm": [
+        0.002,
+        0.0,
+        -4.783
+      ],
+      "remote_masses": [
+        {
+          "part": "harness_fore",
+          "mass": 0.15,
+          "com_mm": [
+            550.0,
+            120.0,
+            0.0
+          ]
+        },
+        {
+          "part": "J4_module",
+          "mass": 0.75,
+          "com_mm": [
+            690.0,
+            120.0,
+            0.0
+          ]
+        }
+      ],
+      "gravity": "-Y 9.81 m/s^2",
+      "expected_reaction_force_N": [
+        -0.0,
+        55.11,
+        -0.0
+      ],
+      "expected_reaction_moment_Nm": [
+        0.02,
+        -0.0,
+        24.59
+      ],
+      "link_mass_kg": 1.361
+    }
+  },
+  "hand": {
+    "upper_tube_root_moment_Nm": 44.7,
+    "upper_tube_root_sigma_MPa": 6.33,
+    "upper_tube_torsion_Nm": 4.41,
+    "upper_tube_tau_MPa": 0.31,
+    "upper_tube_free_span_deflection_mm": 0.057
+  }
+}

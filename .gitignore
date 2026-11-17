@@ -9,3 +9,10 @@ references/pages/
 # SOLIDWORKS temp/lock files
 ~$*
 *.SLDBAK
+# SOLIDWORKS Simulation / Motion result files (large, regenerable)
+*.CWR
+*.LCM
+*.GEN
+*.CWT
+cad/**/*-Static*
+results/motion_selftest/

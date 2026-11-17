@@ -1,0 +1,69 @@
+{
+  "tubes": {
+    "upper": [
+      0.07,
+      0.002
+    ],
+    "fore": [
+      0.06,
+      0.002
+    ],
+    "mat": "Al"
+  },
+  "cases": {
+    "upper_arm": {
+      "fixture": "J2 flange face (fixed)",
+      "tip_interface": "J3 flange (remote load at the J3 axis)",
+      "force_at_tip_N": [
+        0.0,
+        0.0,
+        -53.78
+      ],
+      "moment_at_tip_Nm": [
+        0.0,
+        23.557,
+        0.0
+      ],
+      "gravity": "-Z (1 g), self-weight on",
+      "expected_reaction_force_N": [
+        0.0,
+        0.0,
+        -73.31
+      ],
+      "expected_reaction_moment_Nm": [
+        0.0,
+        50.54,
+        0.0
+      ],
+      "own_weight_N": 19.52
+    },
+    "forearm": {
+      "fixture": "J3 flange face (fixed)",
+      "tip_interface": "J5 flange (remote load at the J5 axis)",
+      "force_at_tip_N": [
+        0.0,
+        0.0,
+        -31.38
+      ],
+      "moment_at_tip_Nm": [
+        -0.0,
+        4.316,
+        0.0
+      ],
+      "gravity": "-Z (1 g), self-weight on",
+      "expected_reaction_force_N": [
+        0.0,
+        0.0,
+        -53.78
+      ],
+      "expected_reaction_moment_Nm": [
+        0.0,
+        23.56,
+        0.0
+      ],
+      "own_weight_N": 22.4
+    }
+  },
+  "sag_mm": 2.769,
+  "sag_tubes_only_mm": 0.888
+}

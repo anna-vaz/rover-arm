@@ -162,6 +162,30 @@
       "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html",
       "title": "CubeMars AK45-36 V3.0 actuator specification (backlash, back-drive torque)",
       "accessed": "2026-11-17"
+    },
+    {
+      "id": 28,
+      "url": "https://harmonicdrive.net/products/miniature-products/miniature-gearheads/csf-2uh-ulw/csf-20-100-2uh-ulw",
+      "title": "Harmonic Drive CSF-20-100 torsional stiffness (T1 7, K1 1.6e4, T2 25, K2 2.5e4, K3 2.9e4)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 29,
+      "url": "https://www.harmonicdrive.net/products/gear-units/gear-units/csf-2uh-lw/csf-25-100-2uh-lw",
+      "title": "Harmonic Drive CSF-25-100 torsional stiffness (T1 14, K1 3.1e4, T2 48, K2 5.0e4, K3 5.7e4), repeated peak 157 N m",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 30,
+      "url": "https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma6061t6",
+      "title": "ASM MatWeb: Aluminum 6061-T6 (yield 276 MPa, E 68.9 GPa, 2.70 g/cc)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 31,
+      "url": "https://www.harmonicdrive.net/products/component-sets/cup-type/csf-2a-lw/csf-25-100-2a-gr-lw",
+      "title": "Harmonic Drive CSF-25-100-2A-GR-LW (lightweight, 0.23 kg)",
+      "accessed": "2026-11-17"
     }
   ]
 }

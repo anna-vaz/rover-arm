@@ -12,8 +12,8 @@ Every result is checked against something independent: a hand calculation, a sec
 | 2 | Kinematics: DH parameters, FK/IK, workspace vs targets, singularities | `kinematics.py`, `tasks.py`, `step2_kinematics.py`, [docs/02_kinematics.md](docs/02_kinematics.md) | ✅ done |
 | 3 | Joint torques and mass budget: static + dynamic, motors at the base vs at the joints | `mass_model.py`, `dynamics.py`, `step3_torques.py`, [docs/03_torques_mass.md](docs/03_torques_mass.md) | ✅ done |
 | 4 | Drivetrain trade study per joint; catalogue motors/gearboxes with margins | `drivetrain.py`, `loads.py`, `step4_drivetrain.py`, [docs/04_drivetrain.md](docs/04_drivetrain.md) | ✅ done |
-| 5 | SOLIDWORKS CAD (built by Anna, guided step by step, model checked) | [docs/05_cad_guide.md](docs/05_cad_guide.md) | ⏳ guide ready, Anna builds |
-| 6 | Verification: link FEA, Motion Study torques vs step 3, URDF → ROS 2/Gazebo (optional) | | |
+| 5 | Pre-CAD sizing + concept layout; SOLIDWORKS CAD (built by Anna, guided step by step, model checked) | `step5_sizing.py`, `cad_layout.py`, `step5_layout_clash.py`, `check_cad.py`, `cad/sw/CadCheck.cs`, [docs/05_cad_guide.md](docs/05_cad_guide.md) | ✅ sizing + layout + checker · ⏳ Anna builds the CAD |
+| 6 | Verification: link FEA, Motion Study torques vs step 3, URDF → ROS 2/Gazebo (optional) | `motion_profiles.py`, `step6_verify.py`, [docs/06_verification_guide.md](docs/06_verification_guide.md) | ⏳ inputs + comparison ready, waits for the CAD |
 
 ## Step 1 results
 
@@ -64,6 +64,18 @@ Every mechanism was checked against every joint for torque, peak, range, power-o
 
 ![precision](figures/step4_margins_precision.png)
 
+## Step 5 results (before CAD)
+
+- **Stiffness, not strength, sizes the tubes.** The step-3/4 tubes (40×2 / 35×2) are at FS 12 on yield, but the TCP sags 6.8 mm under 2 kg at full reach; the limit is 3 mm.
+- **Gear wind-up takes 1.9 mm of the 3 mm**, from the catalogue torsional-stiffness curves.
+- **New tubes: Al 70×2 / 60×2.** Sag 2.77 mm, at +0.37 kg. CFRP 65×1.5 would save 0.5 kg.
+- **Upper arm offset 80 mm sideways**, so the elbow can fold to 148° for the near-panel tasks. With coplanar tubes, 207 of 548 task poses self-collide; with the offset, 0 of 548. The layout check is validated with poses that must clash.
+- **Concept layout: 8.26 kg**, J2 gravity torque 52.1 N·m (CSF-25 rated 67).
+- **First vertical frequency about 14.5 Hz** (joint springs), about 9.5 Hz including tube bending.
+- **Model checker** (SOLIDWORKS API reader + comparison) is self-tested: it catches 4 of 4 seeded modelling errors.
+
+![CAD guide](figures/step5_cad_guide.png)
+
 ## Run
 
 ```bash
@@ -73,6 +85,9 @@ py -3.14 -m venv .venv
 .venv/Scripts/python.exe step2_kinematics.py     # ~2.5 min
 .venv/Scripts/python.exe step3_torques.py        # ~7 min
 .venv/Scripts/python.exe step4_drivetrain.py     # ~2 min
+.venv/Scripts/python.exe step5_sizing.py         # ~1 min
+.venv/Scripts/python.exe step5_layout_clash.py   # ~1 min
+.venv/Scripts/python.exe step6_verify.py --selftest
 ```
 
 ERC documents are not redistributed here. See [references/README.md](references/README.md) for where to download them.

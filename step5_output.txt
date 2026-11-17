@@ -1,0 +1,97 @@
+
+A. Interface wrenches; check vs RNEA (independent formulation)
+--------------------------------------------------------------
+tau_j = -M_j . z_j vs RNEA over 200 random poses and tilts: max error 1.4e-14 N m
+
+B. Tube strength at the joint-side roots (von Mises, 6061-T6 yield 276 MPa)
+---------------------------------------------------------------------------
+carry: horizontal arm, 2 kg, 1 g             upper tube 40x2.0: bend  49.2 N m, torsion  0.00 N m -> vM  22.8 MPa, FS  12.1
+carry: horizontal arm, 2 kg, 1 g             fore  tube 35x2.0: bend  23.2 N m, torsion  0.00 N m -> vM  14.4 MPa, FS  19.2
+push: horizontal arm, 50 N along tool + 3 N  upper tube 40x2.0: bend  30.1 N m, torsion  3.00 N m -> vM  14.3 MPa, FS  19.3
+push: horizontal arm, 50 N along tool + 3 N  fore  tube 35x2.0: bend  11.8 N m, torsion  3.00 N m -> vM   7.9 MPa, FS  35.1
+side load: horizontal arm, 50 N lateral at T upper tube 40x2.0: bend  57.1 N m, torsion  0.00 N m -> vM  26.4 MPa, FS  10.4
+side load: horizontal arm, 50 N lateral at T fore  tube 35x2.0: bend  31.3 N m, torsion  0.00 N m -> vM  19.4 MPa, FS  14.2
+=> strength is not the issue (FS >> 2.0); the tubes are stiffness-driven
+
+C. TCP sag budget, horizontal arm, 2 kg (R-11: <= 3 mm)
+-------------------------------------------------------
+integrator check: 20 N tip load on a 0.97 m 40x2 tube: 2.0434 mm vs PL^3/3EI 2.0434 mm
+step 3/4 tubes: total sag 6.77 mm = tubes 4.92 + J2 gear 1.12 (T 49.2 N m) + J3 gear 0.63 (T 23.2) + J5 0.10 (T 4.3)
+  J2 moment check: beam M(0) = 49.18 N m vs RNEA gravity torque 49.18 N m
+
+D. Tube trade (both tubes same wall; forearm D = upper D - 10 mm)
+-----------------------------------------------------------------
+mat      upper     fore  sag mm tubes mm tube kg
+Al       40x1.5    30x1.5    9.01     7.17   0.336
+Al       40x2.0    30x2.0    7.48     5.64   0.441
+Al       40x3.0    30x3.0    5.99     4.13   0.642
+Al       45x1.5    35x1.5    6.64     4.80   0.386
+Al       45x2.0    35x2.0    5.61     3.76   0.508
+Al       45x3.0    35x3.0    4.60     2.73   0.743
+Al       50x1.5    40x1.5    5.23     3.38   0.437
+Al       50x2.0    40x2.0    4.49     2.64   0.575
+Al       50x3.0    40x3.0    3.78     1.90   0.843
+Al       55x1.5    45x1.5    4.33     2.48   0.487
+Al       55x2.0    45x2.0    3.79     1.93   0.642
+Al       55x3.0    45x3.0    3.27     1.38   0.944
+Al       60x1.5    50x1.5    3.72     1.87   0.537
+Al       60x2.0    50x2.0    3.32     1.45   0.709
+Al       60x3.0    50x3.0    2.94     1.04   1.044
+Al       65x1.5    55x1.5    3.31     1.45   0.587
+Al       65x2.0    55x2.0    3.00     1.12   0.776
+Al       65x3.0    55x3.0    2.71     0.80   1.145  <- meets 3 mm - 5 %
+Al       70x1.5    60x1.5    3.01     1.15   0.638
+Al       70x2.0    60x2.0    2.77     0.89   0.843  <- meets 3 mm - 5 %
+Al       70x3.0    60x3.0    2.55     0.63   1.245  <- meets 3 mm - 5 %
+CFRP     40x1.5    30x1.5    6.29     4.46   0.193
+CFRP     40x2.0    30x2.0    5.33     3.50   0.253
+CFRP     40x3.0    30x3.0    4.39     2.55   0.369
+CFRP     45x1.5    35x1.5    4.81     2.98   0.222
+CFRP     45x2.0    35x2.0    4.16     2.33   0.292
+CFRP     45x3.0    35x3.0    3.53     1.68   0.426
+CFRP     50x1.5    40x1.5    3.93     2.10   0.251
+CFRP     50x2.0    40x2.0    3.47     1.63   0.330
+CFRP     50x3.0    40x3.0    3.02     1.17   0.484
+CFRP     55x1.5    45x1.5    3.37     1.53   0.279
+CFRP     55x2.0    45x2.0    3.03     1.19   0.369
+CFRP     55x3.0    45x3.0    2.70     0.85   0.542  <- meets 3 mm - 5 %
+CFRP     60x1.5    50x1.5    2.99     1.16   0.308
+CFRP     60x2.0    50x2.0    2.74     0.90   0.407  <- meets 3 mm - 5 %
+CFRP     60x3.0    50x3.0    2.50     0.64   0.599  <- meets 3 mm - 5 %
+CFRP     65x1.5    55x1.5    2.73     0.90   0.337  <- meets 3 mm - 5 %
+CFRP     65x2.0    55x2.0    2.54     0.69   0.446  <- meets 3 mm - 5 %
+CFRP     65x3.0    55x3.0    2.35     0.49   0.657  <- meets 3 mm - 5 %
+CFRP     70x1.5    60x1.5    2.55     0.71   0.366  <- meets 3 mm - 5 %
+CFRP     70x2.0    60x2.0    2.40     0.55   0.484  <- meets 3 mm - 5 %
+CFRP     70x3.0    60x3.0    2.25     0.39   0.715  <- meets 3 mm - 5 %
+lightest Al pair with sag <= 2.85 mm: 70x2.0 / 60x2.0, sag 2.77 mm, 0.843 kg
+lightest CFRP pair with sag <= 2.85 mm: 65x1.5 / 55x1.5, sag 2.73 mm, 0.337 kg
+baseline = aluminium (clamped/pinned fittings, no bonding); CFRP = lighter option that needs bonded inserts
+design.TUBES = {'upper': (0.07, 0.002), 'fore': (0.06, 0.002), 'mat': 'Al'}
+chosen: sag 2.77 mm = tubes 0.89 + J2 1.14 + J3 0.64 + J5 0.10; rigid joints would give 0.89 mm
+local buckling of thin walls: D/t upper 35, fore 30 (keep <~ 50 for clamped ends)
+carry: horizontal arm, 2 kg, 1 g             upper tube 70x2.0: bend  50.5 N m, torsion  0.00 N m -> vM   7.2 MPa, FS  38.4
+carry: horizontal arm, 2 kg, 1 g             fore  tube 60x2.0: bend  23.6 N m, torsion  0.00 N m -> vM   4.6 MPa, FS  59.6
+push: horizontal arm, 50 N along tool + 3 N  upper tube 70x2.0: bend  31.5 N m, torsion  3.00 N m -> vM   4.6 MPa, FS  59.4
+push: horizontal arm, 50 N along tool + 3 N  fore  tube 60x2.0: bend  12.2 N m, torsion  3.00 N m -> vM   2.7 MPa, FS 104.1
+side load: horizontal arm, 50 N lateral at T upper tube 70x2.0: bend  57.8 N m, torsion  0.00 N m -> vM   8.2 MPa, FS  33.6
+side load: horizontal arm, 50 N lateral at T fore  tube 60x2.0: bend  31.5 N m, torsion  0.00 N m -> vM   6.2 MPa, FS  44.7
+
+arm mass with the new tubes: 8.342 kg (step 4: 7.974; max 9.0)
+worst static [N m]  25.3  50.5  28.6   4.3   4.3   3.0
+continuous rating / static: 1.58 1.33 1.40 2.32 2.32 2.67
+
+E. First natural frequency (joint springs J2, J3, J5 + rigid links), horizontal arm
+-----------------------------------------------------------------------------------
+tangent stiffness [N m/rad] J2 5.7e+04, J3 2.5e+04, J5 1e+04
+eigen frequencies (joints only, rigid tubes): [ 14.49  86.74 168.36] Hz
+Rayleigh quotient with the gravity-deflected shape (same tangent springs): 14.53 Hz vs eigen 14.49 Hz (Rayleigh >= exact, close if shape is right)
+rough f = sqrt(g/sag)/2pi: linear-spring sag 1.48 mm -> 12.9 Hz; catalogue (secant) gear sag 1.88 mm -> 11.5 Hz
+with tube bending too (Rayleigh on total sag 2.77 mm): ~9.5 Hz -> keep joint position-loop bandwidth below ~3.2 Hz
+
+F. Load table for the step-6 FEA (carry case, chosen tubes)
+-----------------------------------------------------------
+upper_arm: fixed at J2; at J3 axis apply F = [  0.    0.  -53.8] N, M = [ 0.   23.56  0.  ] N m; expected reaction F = [  0.    0.  -73.3] N, M = [ 0.   50.54  0.  ] N m (own weight 19.5 N)
+forearm: fixed at J3; at J5 axis apply F = [  0.    0.  -31.4] N, M = [-0.    4.32  0.  ] N m; expected reaction F = [  0.    0.  -53.8] N, M = [ 0.   23.56  0.  ] N m (own weight 22.4 N)
+
+figure D:\Projects\rover-arm\figures\step5_sizing.png

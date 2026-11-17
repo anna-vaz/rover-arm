@@ -1,0 +1,152 @@
+"""Step 5 -- concept CAD layout of the arm (single source for the guide,
+the guide figure and the CAD checker's expected values).
+
+All coordinates are in the SOLIDWORKS assembly frame at the HOME pose
+(q = 0, arm straight forward): X forward, Y up, Z sideways (Z_sw = -y of the
+DH model). Units mm. Every part is modelled IN PLACE: its part origin is the
+assembly origin, so inserting it origin-to-origin puts it in the right place.
+
+Primitive bodies (simple envelopes; drive modules are envelopes with a mass
+override = catalogue/budget mass, structure is real geometry in 6061-T6):
+  cylX/cylY/cylZ: cylinder along that axis, (a0, a1) range along the axis,
+                  (c1, c2) centre in the other two coordinates (in X,Y,Z order),
+                  R outer, Ri inner (0 = solid)
+  box:            x0..x1, y0..y1, z0..z1
+  lug:            flat plate z0..z1: circle R about (cx, cy) joined to a
+                  circle Rb about (bx, cy) by tangent lines (teardrop)
+
+Run:  .venv/Scripts/python.exe cad_layout.py   (prints the part table + link
+      mass/CoM predictions and writes cad/cad_layout.json)
+"""
+import json
+import os
+from pathlib import Path
+import numpy as np
+
+RHO_AL = 2700.0
+D1, A2, D4, D6 = 120.0, 390.0, 400.0, 180.0
+Z_UP = float(os.environ.get("RA_Z_UP", 80.0))   # lateral offset of the upper-arm tube (fold clearance)
+KEEP = 0.6                         # lugs: 40 % of the plate area removed by lightening pockets
+
+# (part, link, material or override kg, [primitives], note)
+PARTS = [
+    ("J1_module", 0, 1.030, [("cylY", (0, 45), (0, 0), 44, 0), ("cylY", (0, 6), (0, 0), 60, 0)],
+     "CSF-20 + crossed-roller bearing; NEMA17 + brake beside it on a 1:1 belt (envelope only)"),
+    ("turntable", 1, "Al", [("cylY", (45, 55), (0, 0), 44, 0),
+                            ("lug", (-41, -35), (0, D1), 50, None, None, "up")],
+     "disc on the J1 output + one cheek plate carrying the J2 stator"),
+    ("J2_module", 1, 1.340, [("cylZ", (-35, 35), (0, D1), 50, 0)],
+     "CSF-25 + NEMA17 brake + 2:1 belt; stator on the cheek (-Z face), output on +Z face"),
+    ("lug_J2", 2, "Al", [("lug", (35, 41), (0, D1), 50, 80, 39, "x"),
+                         ("cylX", (65, 95), (D1, Z_UP), 39, 35)],
+     "bolted to the J2 output face; socket for the upper tube"),
+    ("upper_tube", 2, "Al", [("cylX", (70, 330), (D1, Z_UP), 35, 33)], "6061-T6 tube 70 x 2"),
+    ("harness_upper", 2, 0.150, [("cylX", (70, 330), (D1, Z_UP), 7.5, 0)], "cable bundle inside the tube"),
+    ("mount_J3", 2, "Al", [("lug", (35, 41), (A2, D1), 50, 320, 39, "x"),
+                           ("cylX", (305, 335), (D1, Z_UP), 39, 35)],
+     "upper-tube socket; carries the J3 stator on its -Z face"),
+    ("J3_module", 2, 1.150, [("cylZ", (-25, 35), (A2, D1), 45, 0)],
+     "CSF-20 + NEMA17 brake + 2:1 belt; stator +Z face, output -Z face"),
+    ("lug_J3", 3, "Al", [("lug", (-31, -25), (A2, D1), 45, 440, 34, "x"),
+                         ("cylX", (445, 475), (D1, 0), 34, 30)],
+     "bolted to the J3 output face; socket for the forearm tube"),
+    ("fore_tube", 3, "Al", [("cylX", (450, 650), (D1, 0), 30, 28)], "6061-T6 tube 60 x 2"),
+    ("harness_fore", 3, 0.150, [("cylX", (450, 650), (D1, 0), 7.5, 0)], "cable bundle inside the tube"),
+    ("mount_J4", 3, "Al", [("cylX", (640, 654), (D1, 0), 34, 30), ("cylX", (654, 660), (D1, 0), 40, 0)],
+     "forearm socket + flange for the J4 stator"),
+    ("J4_module", 3, 0.750, [("cylX", (660, 720), (D1, 0), 35, 0)], "cycloid 25:1 + NEMA17 brake (roll)"),
+    ("wrist_yoke", 4, "Al", [("cylX", (720, 730), (D1, 0), 35, 0),
+                             ("lug", (-36, -30), (A2 + D4, D1), 40, 760, 35, "x")],
+     "on the J4 output; side plate carries the J5 stator"),
+    ("J5_module", 4, 0.750, [("cylZ", (-30, 30), (A2 + D4, D1), 35, 0)],
+     "cycloid 25:1 + NEMA17 brake (wrist pitch); stator -Z face, output +Z face"),
+    ("J6_bracket", 5, "Al", [("lug", (30, 36), (A2 + D4, D1), 35, 829, 35, "x"),
+                             ("box", (826, 832), (85, 155), (-30, 36))],
+     "on the J5 output; flange carries the AK45-36"),
+    ("J6_module", 5, 0.399, [("cylX", (832, 888.5), (D1, 0), 27.5, 0)], "CubeMars AK45-36"),
+    ("gripper", 6, 0.800, [("cylX", (888.5, 892.5), (D1, 0), 27.5, 0),
+                           ("box", (892.5, 940), (80, 160), (-40, 40)),
+                           ("box", (940, 980), (150, 165), (-10, 10)),
+                           ("box", (940, 980), (75, 90), (-10, 10))],
+     "envelope of a 2-finger gripper (own motor inside); fingers open along Y"),
+    ("payload_2kg", 7, 2.000, [("box", (940, 1000), (90, 150), (-30, 30))],
+     "Motion-Study payload at the TCP (top level, locked to the gripper; suppress for FEA)"),
+]
+LINK_ASM = ["L0_base", "L1_shoulder", "L2_upper_arm", "L3_forearm", "L4_wrist", "L5_tool_roll",
+            "L6_gripper", "payload_2kg"]
+
+
+def prim_volume_com(p):
+    """Volume [mm^3] and centroid [mm] of one primitive (lug: union of the two
+    circles and the tangent band, approximated by circles + rectangle)."""
+    k = p[0]
+    if k in ("cylX", "cylY", "cylZ"):
+        _, (a0, a1), (c1, c2), R, Ri = p
+        V = np.pi * (R**2 - Ri**2) * (a1 - a0)
+        m = (a0 + a1) / 2
+        com = {"cylX": (m, c1, c2), "cylY": (c1, m, c2), "cylZ": (c1, c2, m)}[k]
+        return V, np.array(com, float)
+    if k == "box":
+        _, (x0, x1), (y0, y1), (z0, z1) = p
+        return (x1 - x0) * (y1 - y0) * (z1 - z0), np.array([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])
+    if k == "lug":
+        _, (z0, z1), (cx, cy), R, bx, Rb, mode = p
+        t = z1 - z0
+        zc = (z0 + z1) / 2
+        if mode == "up":                   # cheek: rectangle from the disc down to the turntable
+            Vr = 2 * R * (cy - R - 55 + R) * t     # x -R..R, y 55..cy
+            Vc = np.pi * R**2 / 2 * t
+            V = Vr + Vc
+            com = (Vr * np.array([cx, (55 + cy) / 2, zc]) +
+                   Vc * np.array([cx, cy + 4 * R / (3 * np.pi), zc])) / V
+            return KEEP * V, com
+        L = abs(bx - cx)
+        A_c, A_b = np.pi * R**2 / 2, np.pi * Rb**2 / 2
+        A_t = L * (R + Rb)
+        A = A_c + A_b + A_t
+        xm = (A_c * (cx - np.sign(bx - cx) * 4 * R / (3 * np.pi)) +
+              A_b * (bx + np.sign(bx - cx) * 4 * Rb / (3 * np.pi)) + A_t * (cx + bx) / 2) / A
+        return KEEP * A * t, np.array([xm, cy, zc])
+    raise ValueError(k)
+
+
+def part_mass_com(entry):
+    _, _, mat, prims, _ = entry
+    Vs, Cs = zip(*[prim_volume_com(p) for p in prims])
+    V = sum(Vs)
+    com = sum(v * c for v, c in zip(Vs, Cs)) / V
+    m = RHO_AL * V * 1e-9 if mat == "Al" else float(mat)
+    return m, com
+
+
+def link_table():
+    out = {}
+    for e in PARTS:
+        m, c = part_mass_com(e)
+        L = e[1]
+        o = out.setdefault(L, [0.0, np.zeros(3)])
+        o[0] += m
+        o[1] = o[1] + m * c
+    return {L: (m, c / m) for L, (m, c) in out.items()}
+
+
+if __name__ == "__main__":
+    print(f"{'part':15s} {'link':>4s} {'material':>9s} {'mass kg':>8s}   CoM (X, Y, Z) mm")
+    rows = []
+    for e in PARTS:
+        m, c = part_mass_com(e)
+        mat = "6061-T6" if e[2] == "Al" else "override"
+        rows.append(dict(part=e[0], link=e[1], material=mat, mass_kg=round(m, 4),
+                         com_mm=np.round(c, 1).tolist(), note=e[4]))
+        print(f"{e[0]:15s} {e[1]:4d} {mat:>9s} {m:8.3f}   ({c[0]:6.1f}, {c[1]:6.1f}, {c[2]:6.1f})")
+    lt = link_table()
+    print("\nlink totals (layout prediction):")
+    tot = 0.0
+    for L, (m, c) in sorted(lt.items()):
+        print(f"  {LINK_ASM[L]:13s} {m:6.3f} kg   CoM ({c[0]:6.1f}, {c[1]:6.1f}, {c[2]:6.1f}) mm")
+        tot += m if L < 7 else 0
+    print(f"  arm total (no payload) {tot:.3f} kg")
+    json.dump(dict(parts=rows, links={LINK_ASM[L]: dict(mass_kg=round(m, 4), com_mm=np.round(c, 1).tolist())
+                                      for L, (m, c) in lt.items()},
+                   arm_total_kg=round(tot, 4), z_upper_tube_mm=Z_UP),
+              open(Path(__file__).parent / "cad" / "cad_layout.json", "w"), indent=2)

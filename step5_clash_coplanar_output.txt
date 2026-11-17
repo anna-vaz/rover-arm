@@ -1,0 +1,13 @@
+sample points: 51376 in 19 parts
+control 'elbow folded 175 deg': 26 clashing part pairs, e.g. J2_module x wrist_yoke, J2_module x J5_module, J2_module x J6_bracket
+control 'wrist folded 170 deg': 21 clashing part pairs, e.g. fore_tube x gripper, fore_tube x payload_2kg, harness_fore x gripper
+control 'shoulder down -100 deg (tube into the base)': 12 clashing part pairs, e.g. J1_module x lug_J2, J1_module x upper_tube, J1_module x harness_upper
+poses checked: 548
+poses with a clash: 207 / 548
+  lug_J3 x mount_J3: 380 poses; worst 22 points at 'panel (45-90 deg) #485' q = [161. 115. 145. 154.  88.  94.]
+  fore_tube x mount_J3: 197 poses; worst 5 points at 'panel (45-90 deg) #483' q = [ -40.   62. -136.  -47.   87.  101.]
+  lug_J3 x upper_tube: 190 poses; worst 11 points at 'panel (45-90 deg) #479' q = [-172.  122.  145.   18.  -88.   89.]
+  fore_tube x upper_tube: 58 poses; worst 2 points at 'panel (45-90 deg) #318' q = [  -6.   34. -128.  164.  -79. -179.]
+  harness_fore x mount_J3: 21 poses; worst 8 points at 'panel (45-90 deg) #486' q = [-180.  117.  146. -180.   94.  -90.]
+  harness_upper x lug_J3: 3 poses; worst 2 points at 'panel (45-90 deg) #486' q = [-180.  117.  146. -180.   94.  -90.]
+  harness_fore x upper_tube: 1 poses; worst 2 points at 'panel (45-90 deg) #486' q = [-180.  117.  146. -180.   94.  -90.]
