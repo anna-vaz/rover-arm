@@ -90,6 +90,78 @@
       "url": "https://www.cubemars.com/product/ak80-64-kv80-robotic-actuator.html",
       "title": "CubeMars AK/AKH robotic actuator specification table (cubemars.com, accessed Nov 2026)",
       "accessed": "2026-11-17"
+    },
+    {
+      "id": 16,
+      "url": "https://harmonicdrive.net/products/component-sets/cup-type/csf-2a-lw/csf-17-100-2a-gr-lw",
+      "title": "Harmonic Drive CSF-17-100-2A-GR-LW product data",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 17,
+      "url": "https://electromate.com/csf-20-100-2a-gr",
+      "title": "Electromate: Harmonic Drive CSF-20-100-2A-GR (40 N m, 0.28 kg, lead time)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 18,
+      "url": "https://harmonicdrive.net/products/component-sets/cup-type/csf-2a-lw",
+      "title": "Harmonic Drive CSF-2A-LW ratings table (CSF-20-100 peaks)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 19,
+      "url": "https://www.harmonicdrive.net/products/component-sets/cup-type/csf-2a/csf-25-100-2a-gr",
+      "title": "Harmonic Drive CSF-25-100-2A-GR product data",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 20,
+      "url": "https://www.stepperonline.co.uk/nema-23-closed-loop-stepper-motor-1-2nm-169-97oz-in-with-electromagnetic-brake-50-1-high-precision-gearbox-23e1kbk20-12-hg50.html",
+      "title": "StepperOnline 23E1KBK20-12-HG50 closed-loop stepper + brake + 50:1 planetary",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 21,
+      "url": "https://www.stepperonline.co.uk/s-series-nema-23-closed-loop-stepper-motor-2-0nm-283-28oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs30-5004d-e1000-b280.html",
+      "title": "StepperOnline 23HS30-5004D-E1000-B280 NEMA23 closed-loop + 2.8 N m brake",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 22,
+      "url": "https://omc-stepperonline.com/en-gb/p-series-nema-17-closed-loop-stepper-motor-72ncm-101-98oz-in-with-electromagnetic-brake-17e1kbk05-07",
+      "title": "StepperOnline 17E1KBK05-07 NEMA17 closed-loop + 0.5 N m brake",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 23,
+      "url": "https://wormgearmotorsonline.com/wp-content/uploads/2023/08/NMRV030-50-63B5-14-U-MV.pdf",
+      "title": "NMRV030 i=50 worm reducer datasheet (torque, mass table)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 24,
+      "url": "https://my.motovario.com/uploads/pdf_static/TECHNICAL%20CATALOGUE_VSF_IEC_ATEX_EN_rev1_2017.pdf",
+      "title": "Motovario VSF worm catalogue: mesh data, static/dynamic efficiency, irreversibility",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 25,
+      "url": "https://blog.igus.eu/self-locking-what-is-it",
+      "title": "igus blog: single-start trapezoidal lead screws are self-locking",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 26,
+      "url": "https://www.igus.com/linear-bearings/lead-screw-units-trapezoid-spindle-technical-data",
+      "title": "igus DryLin trapezoidal lead screw technical data (efficiency 20-48 %)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 27,
+      "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html",
+      "title": "CubeMars AK45-36 V3.0 actuator specification (backlash, back-drive torque)",
+      "accessed": "2026-11-17"
     }
   ]
 }

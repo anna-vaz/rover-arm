@@ -1,0 +1,149 @@
+
+A1. Lead screw Tr12x3: self-locking and efficiency (power-screw formulas)
+-------------------------------------------------------------------------
+lead angle 5.20 deg < friction angle 5.91 deg (mu 0.10, 30 deg thread) -> self-locking; forward efficiency 0.46 (igus: 20-48 % dry)
+
+A2. Linear actuator across a joint: achievable range
+----------------------------------------------------
+extended/retracted length 1.5: theta  80.2..150 deg -> range  69.8 deg; moment arm at 150 deg = cos(75) = 0.26 x pin distance
+extended/retracted length 1.8: theta  64.9..150 deg -> range  85.1 deg; moment arm at 150 deg = cos(75) = 0.26 x pin distance
+extended/retracted length 2.0: theta  57.8..150 deg -> range  92.2 deg; moment arm at 150 deg = cos(75) = 0.26 x pin distance
+-> J2 needs 150 deg, J3 294 deg (step 2): linear actuators cannot cover them
+
+A3. Worm NMRV030 i=50: static irreversibility (catalogue mesh data)
+-------------------------------------------------------------------
+lead angle 3 deg 12', eta_dynamic 0.56, eta_static 0.31 < 0.5 -> statically irreversible (holds without power); NOT guaranteed under vibration/shock
+back-driving check: eta_back ~ 2 - 1/eta_s = -1.23 < 0 -> load cannot drive the worm
+
+A4. Parallelogram elbow (layout C): can all tasks use ONE elbow branch?
+-----------------------------------------------------------------------
+q3 in [15, 160] deg: unreachable targets 400 {'ground pick': 49, 'panel (45-90 deg)': 346, 'electromagnet': 5}
+q3 in [-160, -15] deg: unreachable targets 0 {}
+
+B. Every gear family x every joint (lightest feasible motor/pre-stage)
+----------------------------------------------------------------------
+
+--- layout A_at_joints
+J1 base yaw     S  22.1 P  26.2 rpm  5.0: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); CY 1.37 kg (NEMA17 x2)
+     x StepperOnline 23E1KBK20-12-HG50 (motor static 22.1 > cont 20
+     x NMRV030 i=50 worm + NEMA17             static 22.1 > cont 22, 1.5 x peak 39.3 > peak 22
+     x custom cycloidal 25:1 (7075) - wrist   static 22.1 > cont 10, 1.5 x peak 39.3 > peak 20
+     x CubeMars AK45-36 (integrated)          static 22.1 > cont 8, 1.5 x peak 39.3 > peak 24, no power-off hold
+     x CubeMars AK80-64 (integrated)          no power-off hold
+     x Tr12x3 lead-screw actuator + NEMA17    range 360 > 85 deg, no motor/pre-stage fits
+J2 shoulder     S  44.1 P  51.1 rpm  5.0: HD 1.34 kg (NEMA17 x2); CY 2.48 kg (NEMA23 x2)
+     x Harmonic CSF-20-100-2A-GR              static 44.1 > cont 40
+     x StepperOnline 23E1KBK20-12-HG50 (motor static 44.1 > cont 20, 1.5 x peak 76.7 > peak 40, motor torque
+     x NMRV030 i=50 worm + NEMA17             static 44.1 > cont 22, 1.5 x peak 76.7 > peak 22
+     x custom cycloidal 25:1 (7075) - wrist   static 44.1 > cont 10, 1.5 x peak 76.7 > peak 20, no motor/pre-stage fits, no power-off hold
+     x CubeMars AK45-36 (integrated)          static 44.1 > cont 8, 1.5 x peak 76.7 > peak 24, no power-off hold
+     x CubeMars AK80-64 (integrated)          no power-off hold
+     x Tr12x3 lead-screw actuator + NEMA17    range 150 > 85 deg, no motor/pre-stage fits
+J3 elbow        S  26.6 P  30.6 rpm  5.0: HD 1.15 kg (NEMA17 x2); HD 1.34 kg (NEMA17 x2); CY 2.36 kg (NEMA23 x1)
+     x StepperOnline 23E1KBK20-12-HG50 (motor static 26.6 > cont 20, 1.5 x peak 45.9 > peak 40, motor torque
+     x NMRV030 i=50 worm + NEMA17             static 26.6 > cont 22, 1.5 x peak 45.9 > peak 22
+     x custom cycloidal 25:1 (7075) - wrist   static 26.6 > cont 10, 1.5 x peak 45.9 > peak 20
+     x CubeMars AK45-36 (integrated)          static 26.6 > cont 8, 1.5 x peak 45.9 > peak 24, no power-off hold
+     x CubeMars AK80-64 (integrated)          no power-off hold
+     x Tr12x3 lead-screw actuator + NEMA17    range 294 > 85 deg, no motor/pre-stage fits
+J4 fore roll    S   4.3 P   4.4 rpm 10.0: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); PL 2.18 kg; WG 1.80 kg (NEMA17 x1); CY 1.25 kg (NEMA17 x1); CY 0.75 kg (NEMA17 x1); AK 0.40 kg; AK 0.93 kg
+     x Tr12x3 lead-screw actuator + NEMA17    range 360 > 85 deg, no motor/pre-stage fits
+J5 wrist pitch  S   4.3 P   5.2 rpm 10.0: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); PL 2.18 kg; WG 1.80 kg (NEMA17 x1); CY 1.25 kg (NEMA17 x1); CY 0.75 kg (NEMA17 x1); AK 0.40 kg; AK 0.93 kg
+     x Tr12x3 lead-screw actuator + NEMA17    range 233 > 85 deg, no motor/pre-stage fits
+J6 tool roll    S   3.0 P   3.0 rpm 10.0: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); PL 2.18 kg; WG 1.80 kg (NEMA17 x1); CY 1.25 kg (NEMA17 x1); CY 0.75 kg (NEMA17 x1); AK 0.40 kg; AK 0.93 kg
+     x Tr12x3 lead-screw actuator + NEMA17    range 360 > 85 deg, no motor/pre-stage fits
+
+--- layout C_parallelogram
+J1 base yaw     S  19.7 P  23.4 rpm  5.0: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); PL 2.18 kg; CY 1.37 kg (NEMA17 x2)
+     x NMRV030 i=50 worm + NEMA17             1.5 x peak 35.1 > peak 22
+     x custom cycloidal 25:1 (7075) - wrist   static 19.7 > cont 10, 1.5 x peak 35.1 > peak 20
+     x CubeMars AK45-36 (integrated)          static 19.7 > cont 8, 1.5 x peak 35.1 > peak 24, no power-off hold
+     x CubeMars AK80-64 (integrated)          no power-off hold
+     x Tr12x3 lead-screw actuator + NEMA17    range 360 > 85 deg, no motor/pre-stage fits
+J2 shoulder     S  32.0 P  34.7 rpm  5.0: HD 1.15 kg (NEMA17 x2); HD 1.34 kg (NEMA17 x2); CY 2.36 kg (NEMA23 x1)
+     x StepperOnline 23E1KBK20-12-HG50 (motor static 32.0 > cont 20, 1.5 x peak 52.1 > peak 40, motor torque
+     x NMRV030 i=50 worm + NEMA17             static 32.0 > cont 22, 1.5 x peak 52.1 > peak 22
+     x custom cycloidal 25:1 (7075) - wrist   static 32.0 > cont 10, 1.5 x peak 52.1 > peak 20
+     x CubeMars AK45-36 (integrated)          static 32.0 > cont 8, 1.5 x peak 52.1 > peak 24, no power-off hold
+     x CubeMars AK80-64 (integrated)          no power-off hold
+     x Tr12x3 lead-screw actuator + NEMA17    range 150 > 85 deg, no motor/pre-stage fits
+J3 elbow        S  25.1 P  28.8 rpm  7.7: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); CY 2.36 kg (NEMA23 x1)
+     x StepperOnline 23E1KBK20-12-HG50 (motor static 25.1 > cont 20, 1.5 x peak 43.2 > peak 40, motor torque
+     x NMRV030 i=50 worm + NEMA17             static 25.1 > cont 22, 1.5 x peak 43.2 > peak 22
+     x custom cycloidal 25:1 (7075) - wrist   static 25.1 > cont 10, 1.5 x peak 43.2 > peak 20
+     x CubeMars AK45-36 (integrated)          static 25.1 > cont 8, 1.5 x peak 43.2 > peak 24, no power-off hold
+     x CubeMars AK80-64 (integrated)          no power-off hold
+     x Tr12x3 lead-screw actuator + NEMA17    range 145 > 85 deg, no motor/pre-stage fits
+J4 fore roll    S   4.2 P   4.3 rpm 10.0: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); PL 2.18 kg; WG 1.80 kg (NEMA17 x1); CY 1.25 kg (NEMA17 x1); CY 0.75 kg (NEMA17 x1); AK 0.40 kg; AK 0.93 kg
+     x Tr12x3 lead-screw actuator + NEMA17    range 360 > 85 deg, no motor/pre-stage fits
+J5 wrist pitch  S   4.2 P   5.1 rpm 10.0: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); PL 2.18 kg; WG 1.80 kg (NEMA17 x1); CY 1.25 kg (NEMA17 x1); CY 0.75 kg (NEMA17 x1); AK 0.40 kg; AK 0.93 kg
+     x Tr12x3 lead-screw actuator + NEMA17    range 233 > 85 deg, no motor/pre-stage fits
+J6 tool roll    S   3.0 P   3.0 rpm 10.0: HD 1.03 kg (NEMA17 x1); HD 1.22 kg (NEMA17 x1); PL 2.18 kg; WG 1.80 kg (NEMA17 x1); CY 1.25 kg (NEMA17 x1); CY 0.75 kg (NEMA17 x1); AK 0.40 kg; AK 0.93 kg
+     x Tr12x3 lead-screw actuator + NEMA17    range 360 > 85 deg, no motor/pre-stage fits
+
+C. Weighted trade matrix
+------------------------
+
+big joints (J2, layout A): weights {'precision': 0.25, 'hold': 0.15, 'mass': 0.15, 'range': 0.15, 'efficiency': 0.05, 'cost': 0.1, 'buildability': 0.15}
+option                                           feas  mass  TCP mm  prec hold mass rng  eff cost bld  TOTAL
+Harmonic CSF-20-100-2A-GR                        NO   1.15    0.42     5    5  4.6   5  3.7    1   2   4.02
+Harmonic CSF-25-100-2A-GR                        yes  1.34    0.42     5    5  4.2   5  3.7    1   2   3.97
+CubeMars AK80-64 (integrated)                    yes  0.93    3.39     2    1  5.0   5  4.6    4   5   3.53
+StepperOnline 23E1KBK20-12-HG50 (motor+brake+pla NO   2.18   27.09     1    5  2.6   5  4.1    4   5   3.50
+Tr12x3 lead-screw actuator + NEMA17              NO    nan    0.00     5    5  1.0   1  1.0    5   4   3.45
+custom cycloidal 40:1 (7075) - big joints        yes  2.48    1.69     3    5  2.0   5  5.0    3   2   3.41
+NMRV030 i=50 worm + NEMA17                       NO   3.03    8.46     1    5  1.0   5  2.4    5   4   3.12
+
+wrist (J5): weights {'precision': 0.25, 'hold': 0.15, 'mass': 0.15, 'range': 0.15, 'efficiency': 0.05, 'cost': 0.1, 'buildability': 0.15}
+option                                           feas  mass  TCP mm  prec hold mass rng  eff cost bld  TOTAL
+custom cycloidal 25:1 (7075) - wrist             yes  0.75    0.31     5    5  4.2   5  5.0    3   2   4.23
+CubeMars AK45-36 (integrated)                    yes  0.40    0.63     4    1  5.0   5  4.6    4   5   4.03
+NMRV030 i=50 worm + NEMA17                       yes  1.80    1.57     3    5  1.9   5  2.4    5   4   3.75
+StepperOnline 23E1KBK20-12-HG50 (motor+brake+pla yes  2.18    5.03     1    5  1.0   5  4.1    4   5   3.26
+
+D. Selection per joint (feasible + required hold, best score, then lightest)
+----------------------------------------------------------------------------
+
+--- A_at_joints
+J1 base yaw     Harmonic CSF-20-100-2A-GR + NEMA17 CL + brake 17E1KBK05-07 x1 pre-stage | 1.03 kg | motor needs 0.37 N m at 500 rpm
+J2 shoulder     Harmonic CSF-25-100-2A-GR + NEMA17 CL + brake 17E1KBK05-07 x2 pre-stage | 1.34 kg | motor needs 0.38 N m at 1000 rpm
+J3 elbow        Harmonic CSF-20-100-2A-GR + NEMA17 CL + brake 17E1KBK05-07 x2 pre-stage | 1.15 kg | motor needs 0.23 N m at 1000 rpm
+J4 fore roll    custom cycloidal 25:1 (7075) - wrist + NEMA17 CL + brake 17E1KBK05-07 x1 pre-stage | 0.75 kg | motor needs 0.21 N m at 250 rpm
+J5 wrist pitch  custom cycloidal 25:1 (7075) - wrist + NEMA17 CL + brake 17E1KBK05-07 x1 pre-stage | 0.75 kg | motor needs 0.24 N m at 250 rpm
+J6 tool roll    CubeMars AK45-36 (integrated) | 0.40 kg
+TCP lost-motion budget [mm] per joint [0.42 0.42 0.25 0.31 0.31 0.  ]: linear sum 1.73, RSS 0.79 (R-12: 2 mm)
+
+--- C_parallelogram
+J1 base yaw     Harmonic CSF-20-100-2A-GR + NEMA17 CL + brake 17E1KBK05-07 x1 pre-stage | 1.03 kg | motor needs 0.33 N m at 500 rpm
+J2 shoulder     Harmonic CSF-20-100-2A-GR + NEMA17 CL + brake 17E1KBK05-07 x2 pre-stage | 1.15 kg | motor needs 0.26 N m at 1000 rpm
+J3 elbow        Harmonic CSF-20-100-2A-GR + NEMA17 CL + brake 17E1KBK05-07 x1 pre-stage | 1.03 kg | motor needs 0.41 N m at 765 rpm
+J4 fore roll    custom cycloidal 25:1 (7075) - wrist + NEMA17 CL + brake 17E1KBK05-07 x1 pre-stage | 0.75 kg | motor needs 0.20 N m at 250 rpm
+J5 wrist pitch  custom cycloidal 25:1 (7075) - wrist + NEMA17 CL + brake 17E1KBK05-07 x1 pre-stage | 0.75 kg | motor needs 0.24 N m at 250 rpm
+J6 tool roll    CubeMars AK45-36 (integrated) | 0.40 kg
+TCP lost-motion budget [mm] per joint [0.42 0.42 0.25 0.31 0.31 0.  ]: linear sum 1.73, RSS 0.79 (R-12: 2 mm)
+encoder: 14-bit output encoder at 0.97 m -> 0.37 mm per count; 18-bit (Scorpio) 0.023 mm
+
+E. Closure: real part masses -> step-3 dynamics -> re-check margins
+-------------------------------------------------------------------
+
+--- A_at_joints: arm mass with real parts 7.97 kg (step 3 law estimate 7.06 kg; target 8, max 9)
+joint            S new  P new |  cont  peak | margin cont/S  peak/(1.5P)  hold/S
+J1 base yaw       24.6   29.1 |  40.0  82.0 |   1.63        1.88      2.03
+J2 shoulder       49.2   56.7 |  67.0 108.0 |   1.36        1.27      2.03
+J3 elbow          28.3   32.5 |  40.0  82.0 |   1.41        1.68      3.53
+J4 fore roll       4.3    4.3 |  10.0  20.0 |   2.32        3.07      2.90
+J5 wrist pitch     4.3    5.2 |  10.0  20.0 |   2.32        2.57      2.90
+J6 tool roll       3.0    3.0 |   8.0  24.0 |   2.67        5.29      0.27
+
+--- C_parallelogram: arm mass with real parts 8.06 kg (step 3 law estimate 7.21 kg; target 8, max 9)
+joint            S new  P new |  cont  peak | margin cont/S  peak/(1.5P)  hold/S
+J1 base yaw       21.6   25.5 |  40.0  82.0 |   1.86        2.14      2.32
+J2 shoulder       34.3   37.3 |  40.0  82.0 |   1.17        1.47      2.91
+J3 elbow          26.0   29.8 |  40.0  82.0 |   1.54        1.83      1.92
+J4 fore roll       4.3    4.3 |  10.0  20.0 |   2.32        3.07      2.90
+J5 wrist pitch     4.3    5.2 |  10.0  20.0 |   2.32        2.57      2.90
+J6 tool roll       3.0    3.0 |   8.0  24.0 |   2.67        5.29      0.27
+
+--- plan B (layout A, custom cycloids on J1-J3): arm 10.66 kg (max 9.0) | static J1-J3 [26.9 53.8 28.3] vs cycloid rating 60 N m | TCP RSS 2.64 mm
+
+figures in D:\Projects\rover-arm\figures

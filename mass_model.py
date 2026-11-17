@@ -88,12 +88,20 @@ class MassModel:
     tcp: float = 0.18
     T_drive: np.ndarray = field(default_factory=lambda: np.array(
         [30, 60, 30, 5, 5, 3.0]))          # rated torque of each drive (iterated)
+    # step 4: real parts. If given, these override the mass law.
+    m_drive: np.ndarray | None = None      # total mass per joint drive [kg]
+    m_motor: np.ndarray | None = None      # of which motor (+brake, pre-stage) [kg]
 
     def components(self):
         a2, d4, d1 = self.a2, self.d4, self.d1
-        md = [drive_mass(T) for T in self.T_drive]
-        mm = [MOTOR_FRACTION * m for m in md]
-        mg = [(1 - MOTOR_FRACTION) * m for m in md]
+        if self.m_drive is not None:
+            md = list(self.m_drive)
+            mm = list(self.m_motor)
+            mg = [a - b for a, b in zip(md, mm)]
+        else:
+            md = [drive_mass(T) for T in self.T_drive]
+            mm = [MOTOR_FRACTION * m for m in md]
+            mg = [(1 - MOTOR_FRACTION) * m for m in md]
         mu = tube_mass_per_m(*self.upper_tube, rho=self.tube_rho) * a2
         mf = tube_mass_per_m(*self.fore_tube, rho=self.tube_rho) * d4
         C = [
