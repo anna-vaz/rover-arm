@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://drive.google.com/file/d/1eMiUwws_7kugarypcZ06cwV4LhNhMauv/view",
+      "title": "ERC 2026 Rules Rev.3 (European Space Foundation)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 2,
+      "url": "https://drive.google.com/file/d/1PC2andjDXJsgY63Lg097vQm0EtrKtiP1/view",
+      "title": "ERC 2026 Appendix 3 - Requirements Rev.2 (xlsx)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 3,
+      "url": "https://drive.google.com/file/d/1ZR_4PvOT1TA42_sSeRCbLKv4RN_JHHl2/view",
+      "title": "ERC 2026 Appendix 2 - Scoring Rev.1 (xlsx)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 4,
+      "url": "https://drive.google.com/file/d/1dKAIf6chHKnzPJQPEsq9HdwYAo9vYzp1/view",
+      "title": "ERC 2026 Briefing for Teams",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 5,
+      "url": "https://roverchallenge.eu/competitor-zone",
+      "title": "ERC Competitor Zone (registration dates, 2026 file repository)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 6,
+      "url": "https://doi.org/10.12913/22998624/207983",
+      "title": "Piechota et al. 2025, Precision in DIY lightweight manipulator (Scorpio Infinity), Adv. Sci. Technol. Res. J. 19(9)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 7,
+      "url": "https://ieeexplore.ieee.org/document/9661538",
+      "title": "FRoST, Development of a 6 DOF manipulator for a mobile robot (ARES), ICAMechS 2021",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 8,
+      "url": "https://robogaku.jp/content/files/award/2025/2K2-07.pdf",
+      "title": "Development of a Multifunctional Rover System ... (ARES 7, URC), RSJ 2024",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 9,
+      "url": "https://www.ou.edu/content/dam/coe/ame/ame/capstone-posters/posters/2023/P6.pdf",
+      "title": "Sooner Rover Team Robotic Arm capstone poster 2023",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 10,
+      "url": "https://arxiv.org/pdf/2111.02004",
+      "title": "BRACU Mongol Tori: Next Generation Mars Exploration Rover (arXiv 2111.02004)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 11,
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components",
+      "title": "NASA, Perseverance Rover Components",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 12,
+      "url": "https://doi.org/10.52202/078379-0038",
+      "title": "Talos: Developing the First Greek Rover for the ERC (IAC 2024)",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 13,
+      "url": "https://roverchallenge.eu/erc2025-on-site-scoreboard-results",
+      "title": "ERC2025 on-site scoreboard results",
+      "accessed": "2026-11-17"
+    },
+    {
+      "id": 14,
+      "url": "https://roverchallenge.eu/team/beyond-robotics-gr-2026",
+      "title": "ERC team page: Beyond Robotics (GR) (2026), rover Talos 2.2",
+      "accessed": "2026-11-17"
+    }
+  ]
+}

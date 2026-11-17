@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.npz
+# third-party documents: keep locally, do not redistribute
+references/*.pdf
+references/*.xlsx
+references/*.txt
+references/pages/
+# SOLIDWORKS temp/lock files
+~$*
+*.SLDBAK
