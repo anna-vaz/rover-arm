@@ -47,7 +47,7 @@ Study on `L2_upper_arm.SLDASM` (repeat the same way for `L3_forearm.SLDASM`):
 
 | Item | L2 upper arm | L3 forearm |
 |---|---|---|
-| Fixture (Fixed Geometry) | lug_J2 face at Z 35 (bolted to the J2 output) | lug_J3 face at Z −25 (bolted to the J3 output) |
+| Fixture (Fixed Geometry) | lug_J2 face at Z 35 (bolted to the J2 output) | lug_J3 face at Z −35 (bolted to the J3 output) |
 | Exclude + Remote Mass | J3_module 1.15 kg at (390, 120, 5) on mount_J3's Z 35 face; harness_upper 0.15 kg at (200, 120, 80) on the tube bore | J4_module 0.75 kg at (690, 120, 0) on mount_J4's X 660 face; harness_fore 0.15 kg at (550, 120, 0) on the tube bore |
 | Remote Load (rigid) | on mount_J3's Z 35 face, location **(390, 120, 0)**: F = (0, −55.1, 0) N, M = (0, 0, −24.6) N·m | on mount_J4's X 660 face, location **(790, 120, 0)**: F = (0, −41.8, 0) N, M = (0, 0, −4.78) N·m |
 | Gravity | −Y 9.81 m/s² | same |

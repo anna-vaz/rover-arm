@@ -11,13 +11,13 @@
       "remote_load_face": "mount_J3 face at Z 35 (J3 stator seat)",
       "remote_force_N": [
         0.0,
-        -55.11,
+        -55.43,
         0.0
       ],
       "remote_moment_Nm": [
-        -0.022,
+        -0.042,
         0.0,
-        -24.588
+        -24.612
       ],
       "remote_masses": [
         {
@@ -35,25 +35,25 @@
           "com_mm": [
             390.0,
             120.0,
-            5.0
+            0.0
           ]
         }
       ],
       "gravity": "-Y 9.81 m/s^2",
       "expected_reaction_force_N": [
         -0.0,
-        74.76,
+        75.4,
         -0.0
       ],
       "expected_reaction_moment_Nm": [
-        -0.6,
+        -0.54,
         -0.0,
-        52.13
+        52.35
       ],
-      "link_mass_kg": 2.003
+      "link_mass_kg": 2.036
     },
     "L3_forearm": {
-      "fixture": "faces bolted to the J3 output (lug_J3 face at Z -25)",
+      "fixture": "faces bolted to the J3 output (lug_J3 face at Z -35)",
       "remote_load_point_mm": [
         790.0,
         120.0,
@@ -93,21 +93,21 @@
       "gravity": "-Y 9.81 m/s^2",
       "expected_reaction_force_N": [
         -0.0,
-        55.11,
+        55.43,
         -0.0
       ],
       "expected_reaction_moment_Nm": [
-        0.02,
+        0.04,
         -0.0,
-        24.59
+        24.61
       ],
-      "link_mass_kg": 1.361
+      "link_mass_kg": 1.394
     }
   },
   "hand": {
-    "upper_tube_root_moment_Nm": 44.7,
-    "upper_tube_root_sigma_MPa": 6.33,
-    "upper_tube_torsion_Nm": 4.41,
+    "upper_tube_root_moment_Nm": 44.82,
+    "upper_tube_root_sigma_MPa": 6.35,
+    "upper_tube_torsion_Nm": 4.43,
     "upper_tube_tau_MPa": 0.31,
     "upper_tube_free_span_deflection_mm": 0.057
   }

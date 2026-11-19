@@ -6,7 +6,9 @@ All coordinates are in the SOLIDWORKS assembly frame at the HOME pose
 DH model). Units mm. Every part is modelled IN PLACE: its part origin is the
 assembly origin, so inserting it origin-to-origin puts it in the right place.
 
-Primitive bodies (simple envelopes; drive modules are envelopes with a mass
+Neck boxes stop at the tube wall (the real necks also fill the sides of the
+socket, so the real lugs are ~80 g heavier than these primitives; the CAD masses
+govern). Primitive bodies (simple envelopes; drive modules are envelopes with a mass
 override = catalogue/budget mass, structure is real geometry in 6061-T6):
   cylX/cylY/cylZ: cylinder along that axis, (a0, a1) range along the axis,
                   (c1, c2) centre in the other two coordinates (in X,Y,Z order),
@@ -32,23 +34,26 @@ KEEP = 0.6                         # lugs: 40 % of the plate area removed by lig
 PARTS = [
     ("J1_module", 0, 1.030, [("cylY", (0, 45), (0, 0), 44, 0), ("cylY", (0, 6), (0, 0), 60, 0)],
      "CSF-20 + crossed-roller bearing; NEMA17 + brake beside it on a 1:1 belt (envelope only)"),
-    ("turntable", 1, "Al", [("cylY", (45, 55), (0, 0), 44, 0),
+    ("turntable", 1, "Al", [("cylY", (45, 55), (0, 0), 50, 0),
                             ("lug", (-41, -35), (0, D1), 50, None, None, "up")],
-     "disc on the J1 output + one cheek plate carrying the J2 stator"),
+     "disc D100 on the J1 output + cheek plate carrying the J2 stator + 2 gussets (rev B)"),
     ("J2_module", 1, 1.340, [("cylZ", (-35, 35), (0, D1), 50, 0)],
      "CSF-25 + NEMA17 brake + 2:1 belt; stator on the cheek (-Z face), output on +Z face"),
     ("lug_J2", 2, "Al", [("lug", (35, 41), (0, D1), 50, 80, 39, "x"),
-                         ("cylX", (65, 95), (D1, Z_UP), 39, 35)],
+                         ("cylX", (65, 95), (D1, Z_UP), 39, 35),
+                         ("box", (65, 95), (95, 145), (41, 45))],
      "bolted to the J2 output face; socket for the upper tube"),
     ("upper_tube", 2, "Al", [("cylX", (70, 330), (D1, Z_UP), 35, 33)], "6061-T6 tube 70 x 2"),
     ("harness_upper", 2, 0.150, [("cylX", (70, 330), (D1, Z_UP), 7.5, 0)], "cable bundle inside the tube"),
     ("mount_J3", 2, "Al", [("lug", (35, 41), (A2, D1), 50, 320, 39, "x"),
-                           ("cylX", (305, 335), (D1, Z_UP), 39, 35)],
+                           ("cylX", (305, 335), (D1, Z_UP), 39, 35),
+                           ("box", (305, 335), (95, 145), (41, 45))],
      "upper-tube socket; carries the J3 stator on its -Z face"),
-    ("J3_module", 2, 1.150, [("cylZ", (-25, 35), (A2, D1), 45, 0)],
-     "CSF-20 + NEMA17 brake + 2:1 belt; stator +Z face, output -Z face"),
-    ("lug_J3", 3, "Al", [("lug", (-31, -25), (A2, D1), 45, 440, 34, "x"),
-                         ("cylX", (445, 475), (D1, 0), 34, 30)],
+    ("J3_module", 2, 1.150, [("cylZ", (-35, 35), (A2, D1), 45, 0)],
+     "CSF-20 + NEMA17 brake + 2:1 belt; stator +Z face, output -Z face (Z -35: clears the forearm tube)"),
+    ("lug_J3", 3, "Al", [("lug", (-41, -35), (A2, D1), 45, 460, 34, "x"),
+                         ("cylX", (445, 475), (D1, 0), 34, 30),
+                         ("box", (445, 475), (98, 142), (-35, -30))],
      "bolted to the J3 output face; socket for the forearm tube"),
     ("fore_tube", 3, "Al", [("cylX", (450, 650), (D1, 0), 30, 28)], "6061-T6 tube 60 x 2"),
     ("harness_fore", 3, 0.150, [("cylX", (450, 650), (D1, 0), 7.5, 0)], "cable bundle inside the tube"),

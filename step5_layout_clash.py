@@ -117,6 +117,18 @@ if __name__ == "__main__":
         print(f"control '{nm}': {len(h)} clashing part pairs, e.g. "
               + ", ".join(f"{a} x {b}" for a, b, _ in h[:3]))
         assert h, "positive control found no clash -- the test is blind"
+    # parts on the SAME link never move relative to each other: check them once at home
+    # (touching faces are allowed by the 0.6 mm shrink; payload/gripper overlap is intended)
+    same = []
+    for i, (Pi, Li) in enumerate(zip(SAMPLES, LINK)):
+        for j, e in enumerate(PARTS):
+            if j == i or LINK[j] != Li or {PARTS[i][0], e[0]} == {"payload_2kg", "gripper"}:
+                continue
+            n = sum(int(inside(p, Pi).sum()) for p in e[3])
+            if n:
+                same.append((PARTS[i][0], e[0], n))
+    print(f"same-link overlaps at home: {len(same)}" +
+          ("" if not same else " -> " + ", ".join(f"{a} in {b} ({n} pts)" for a, b, n in same)))
     poses = {"home": np.zeros(6)}
     for name, Ts in TARGETS.items():
         for k, T in enumerate(Ts):

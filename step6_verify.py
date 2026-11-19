@@ -121,7 +121,7 @@ def fea_inputs(params, verbose=True):
         Mr = np.cross(tip - root, F) + M + np.cross(c_link - root, m_link * g_sw)
         out[LINK_ASM[L]] = dict(
             fixture=f"faces bolted to the J{j_root} " + ("output (lug_J2 face at Z 35)" if L == 2
-                                                         else "output (lug_J3 face at Z -25)"),
+                                                         else "output (lug_J3 face at Z -35)"),
             remote_load_point_mm=np.round(tip * 1e3, 1).tolist(),
             remote_load_face="mount_J3 face at Z 35 (J3 stator seat)" if L == 2
             else "mount_J4 flange face at X 660 (J4 stator seat)",

@@ -16,13 +16,13 @@
       "part": "turntable",
       "link": 1,
       "material": "6061-T6",
-      "mass_kg": 0.2656,
+      "mass_kg": 0.3134,
       "com_mm": [
         0.0,
-        72.0,
-        -14.5
+        68.7,
+        -12.3
       ],
-      "note": "disc on the J1 output + one cheek plate carrying the J2 stator"
+      "note": "disc D100 on the J1 output + cheek plate carrying the J2 stator + 2 gussets (rev B)"
     },
     {
       "part": "J2_module",
@@ -40,11 +40,11 @@
       "part": "lug_J2",
       "link": 2,
       "material": "6061-T6",
-      "mass_kg": 0.2059,
+      "mass_kg": 0.2221,
       "com_mm": [
-        49.7,
+        51.9,
         120.0,
-        53.4
+        52.6
       ],
       "note": "bolted to the J2 output face; socket for the upper tube"
     },
@@ -76,11 +76,11 @@
       "part": "mount_J3",
       "link": 2,
       "material": "6061-T6",
-      "mass_kg": 0.1973,
+      "mass_kg": 0.2135,
       "com_mm": [
-        346.4,
+        344.4,
         120.0,
-        54.0
+        53.2
       ],
       "note": "upper-tube socket; carries the J3 stator on its -Z face"
     },
@@ -92,19 +92,19 @@
       "com_mm": [
         390.0,
         120.0,
-        5.0
+        0.0
       ],
-      "note": "CSF-20 + NEMA17 brake + 2:1 belt; stator +Z face, output -Z face"
+      "note": "CSF-20 + NEMA17 brake + 2:1 belt; stator +Z face, output -Z face (Z -35: clears the forearm tube)"
     },
     {
       "part": "lug_J3",
       "link": 3,
       "material": "6061-T6",
-      "mass_kg": 0.1521,
+      "mass_kg": 0.1853,
       "com_mm": [
-        429.9,
+        436.4,
         120.0,
-        -16.0
+        -24.1
       ],
       "note": "bolted to the J3 output face; socket for the forearm tube"
     },
@@ -239,27 +239,27 @@
       ]
     },
     "L1_shoulder": {
-      "mass_kg": 1.6056,
+      "mass_kg": 1.6534,
       "com_mm": [
         0.0,
-        112.1,
-        -2.4
+        110.3,
+        -2.3
       ]
     },
     "L2_upper_arm": {
-      "mass_kg": 2.0031,
+      "mass_kg": 2.0355,
       "com_mm": [
-        308.0,
+        306.3,
         120.0,
-        31.6
+        29.0
       ]
     },
     "L3_forearm": {
-      "mass_kg": 1.3607,
+      "mass_kg": 1.3939,
       "com_mm": [
-        622.3,
+        618.6,
         120.0,
-        -1.8
+        -3.2
       ]
     },
     "L4_wrist": {
@@ -295,6 +295,6 @@
       ]
     }
   },
-  "arm_total_kg": 8.2561,
+  "arm_total_kg": 8.3695,
   "z_upper_tube_mm": 80.0
 }

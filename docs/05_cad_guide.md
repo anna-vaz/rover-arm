@@ -123,7 +123,7 @@ Results:
 | Y | Top plane | (X, Z) |
 | Z | Front plane | (X, Y) |
 
-Then Extruded Boss with **From: Offset** = start coordinate and Depth = length. For a tube, draw two concentric circles (OD and bore) in the same sketch. For a cylinder that crosses its sketch plane (e.g. the J3 module, Z −25..35), use Direction 1 = 35 and Direction 2 = 25 instead of From: Offset.
+Then Extruded Boss with **From: Offset** = start coordinate and Depth = length. For a tube, draw two concentric circles (OD and bore) in the same sketch. For a cylinder centred on its sketch plane (the J2 and J3 modules, Z −35..35), use End Condition **Mid Plane**.
 
 **R2, teardrop lug plate.** Sketch on the Front plane:
 1. Draw circle R about the joint axis and circle Rb about the socket centre.
@@ -154,8 +154,8 @@ Then Extruded Boss with **From: Offset** = start coordinate and Depth = length. 
 | 5 | `upper_tube` | L2_upper_arm | 6061-T6 (≈0.300 kg) | cyl along X: X 70..330, centre Y 120 Z 80, Ø70 / bore Ø66 — tube 70 × 2 |
 | 6 | `harness_upper` | L2_upper_arm | override **0.150 kg** | cyl along X: X 70..330, centre Y 120 Z 80, Ø15 — cable bundle inside the tube |
 | 7 | `mount_J3` | L2_upper_arm | 6061-T6 (≈0.197 kg) | teardrop plate Z 35..41: R50 about (X 390, Y 120) tangent to R39 about (X 320, Y 120), pockets −40 %; cyl along X: X 305..335, centre Y 120 Z 80, Ø78 / bore Ø70 — upper-tube socket; carries the J3 stator on its −Z face |
-| 8 | `J3_module` | L2_upper_arm | override **1.150 kg** | cyl along Z: Z −25..35, centre X 390 Y 120, Ø90 — CSF-20 + NEMA17 brake + 2:1 belt; stator on the +Z face, output on the −Z face |
-| 9 | `lug_J3` | L3_forearm | 6061-T6 (≈0.152 kg) | teardrop plate Z −31..−25: R45 about (X 390, Y 120) tangent to R34 about (X 440, Y 120), pockets −40 %; cyl along X: X 445..475, centre Y 120 Z 0, Ø68 / bore Ø60 — bolted to the J3 output face; socket for the forearm tube |
+| 8 | `J3_module` | L2_upper_arm | override **1.150 kg** | cyl along Z: Z −35..35 (Mid Plane 70), centre X 390 Y 120, Ø90 — CSF-20 + NEMA17 brake + 2:1 belt; stator on the +Z face, output on the −Z face (Z −35, so the forearm tube clears lug_J3) |
+| 9 | `lug_J3` | L3_forearm | 6061-T6 (0.247 kg as built) | teardrop plate Z −41..−35: R45 about (X 390, Y 120) tangent to R34 about (X 460, Y 120), Ø50 cable hole + window X 420..440, Y 106..134, R5; neck Y 98..142, Z −35..0, X 445..475; socket Ø68 X 445..475 on (Y 120, Z 0); bore Ø60 cut X 450..475 (end wall = tube stop) — bolted to the J3 output face |
 | 10 | `fore_tube` | L3_forearm | 6061-T6 (≈0.197 kg) | cyl along X: X 450..650, centre Y 120 Z 0, Ø60 / bore Ø56 — tube 60 × 2 |
 | 11 | `harness_fore` | L3_forearm | override **0.150 kg** | cyl along X: X 450..650, centre Y 120 Z 0, Ø15 — cable bundle inside the tube |
 | 12 | `mount_J4` | L3_forearm | 6061-T6 (≈0.112 kg) | cyl along X: X 640..654, centre Y 120 Z 0, Ø68 / bore Ø60; cyl along X: X 654..660, Ø80 (flange) — forearm socket + flange for the J4 stator |
@@ -185,7 +185,7 @@ For each link, do the following:
 |---|---|---|
 | J1 | J1_module Ø88 OD ↔ turntable disc Ø88 OD | J1_module top (Y 45) ↔ turntable bottom (Y 45) |
 | J2 | J2_module Ø100 OD ↔ lug_J2 R50 arc | J2_module +Z face (Z 35) ↔ lug_J2 face at Z 35 |
-| J3 | J3_module Ø90 OD ↔ lug_J3 R45 arc | J3_module −Z face (Z −25) ↔ lug_J3 face at Z −25 |
+| J3 | J3_module Ø90 OD ↔ lug_J3 R45 arc | J3_module −Z face (Z −35) ↔ lug_J3 face at Z −35 |
 | J4 | J4_module Ø70 OD ↔ wrist_yoke disc Ø70 | J4_module end (X 720) ↔ wrist_yoke face at X 720 |
 | J5 | J5_module Ø70 OD ↔ J6_bracket R35 arc | J5_module +Z face (Z 30) ↔ J6_bracket face at Z 30 |
 | J6 | J6_module Ø55 OD ↔ gripper adapter Ø55 | J6_module end (X 888.5) ↔ gripper face at X 888.5 |
