@@ -30,16 +30,16 @@ joint            carry   push   worst  | hand (straight arm)
 
 Dynamic peak (step 4 E case: J1 at speed/accel limits, 30 deg tilt, home pose)
 ------------------------------------------------------------------------------
-  inertial increment [N m]  4.86  8.18  4.55  0.03  0.98  0.03
+  inertial increment [N m]  4.86  8.19  4.55  0.04  0.99  0.03
 
 Margins of the selected parts (criteria as in step 4)
 -----------------------------------------------------
 joint            part                    S CAD  (step4)  P CAD | cont/S  peak/1.5P  hold/S
   J1 base yaw     Harmonic CSF-20-100     26.69 ( 22.1)  31.55 |   1.50       1.73    1.87
-  J2 shoulder     Harmonic CSF-25-100     53.37 ( 44.1)  61.55 |   1.26       1.17    1.87
-  J3 elbow        Harmonic CSF-20-100     28.96 ( 26.6)  33.50 |   1.38       1.63    3.45
-  J4 fore roll    cycloid 25:1 (custom)    4.86 (  4.3)   4.89 |   2.06       2.73    2.57
-  J5 wrist pitch  cycloid 25:1 (custom)    4.86 (  4.3)   5.84 |   2.06       2.28    2.57
-  J6 tool roll    CubeMars AK45-36         3.00 (  3.0)   3.03 |   2.67       5.28    0.27
+  J2 shoulder     Harmonic CSF-25-100     53.37 ( 44.1)  61.56 |   1.26       1.17    1.87
+  J3 elbow        Harmonic CSF-20-100     28.96 ( 26.6)  33.51 |   1.38       1.63    3.45
+  J4 fore roll    cycloid 25:1 (custom)    4.86 (  4.3)   4.89 |   2.06       2.72    2.57
+  J5 wrist pitch  cycloid 25:1 (custom)    4.86 (  4.3)   5.85 |   2.06       2.28    2.57
+  J6 tool roll    CubeMars AK45-36         3.00 (  3.0)   3.03 |   2.67       5.27    0.27
 
 verdict: all parts pass (cont >= S, peak >= 1.5 P, hold >= 1.2 S on J1-J3)

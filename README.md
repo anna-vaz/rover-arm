@@ -12,8 +12,8 @@ Every result is checked against something independent: a hand calculation, a sec
 | 2 | Kinematics: DH parameters, FK/IK, workspace vs targets, singularities | `kinematics.py`, `tasks.py`, `step2_kinematics.py`, [docs/02_kinematics.md](docs/02_kinematics.md) | ✅ done |
 | 3 | Joint torques and mass budget: static + dynamic, motors at the base vs at the joints | `mass_model.py`, `dynamics.py`, `step3_torques.py`, [docs/03_torques_mass.md](docs/03_torques_mass.md) | ✅ done |
 | 4 | Drivetrain trade study per joint; catalogue motors/gearboxes with margins | `drivetrain.py`, `loads.py`, `step4_drivetrain.py`, [docs/04_drivetrain.md](docs/04_drivetrain.md) | ✅ done |
-| 5 | Pre-CAD sizing + concept layout; SOLIDWORKS CAD (built by Anna, guided step by step, model checked) | `step5_sizing.py`, `cad_layout.py`, `step5_layout_clash.py`, `check_cad.py`, `cad/sw/CadCheck.cs`, [docs/05_cad_guide.md](docs/05_cad_guide.md) | ✅ sizing + layout + checker · ⏳ Anna builds the CAD |
-| 6 | Verification: link FEA, Motion Study torques vs step 3, URDF → ROS 2/Gazebo (optional) | `motion_profiles.py`, `step6_verify.py`, [docs/06_verification_guide.md](docs/06_verification_guide.md) | ⏳ inputs + comparison ready, waits for the CAD |
+| 5 | Pre-CAD sizing + concept layout; SOLIDWORKS CAD (built by Anna, guided step by step, model checked) | `step5_sizing.py`, `cad_layout.py`, `step5_layout_clash.py`, `check_cad.py`, `cad/sw/CadCheck.cs`, [docs/05_cad_guide.md](docs/05_cad_guide.md) | ✅ sizing + layout + checker · ✅ 19 parts, 7 link sub-assemblies, top assembly `cad/asm/rover_arm.SLDASM` (checker 42/42) |
+| 6 | Verification: CAD torques/margins, Motion Study vs Python, link FEA, URDF → ROS 2/Gazebo (optional) | `step6a_cad_torques.py`, `cad/sw/MotionStudyRun.cs`, `step6_verify.py`, `step6b_motion_kinematics.py`, [docs/06_verification_guide.md](docs/06_verification_guide.md) | ✅ 6a torques with CAD masses (all parts pass, J2 1.17) · ✅ 6b Motion Study = Python to 0.5 % of the dynamic torque · ⏳ FEA · ⏳ URDF |
 
 ## Step 1 results
 

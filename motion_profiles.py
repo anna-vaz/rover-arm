@@ -112,3 +112,28 @@ if __name__ == "__main__":
     print(f"reference torques (design masses, payload {ARM.payload} kg, no rotor inertia): "
           f"max |tau| {np.round(np.abs(tau).max(0), 1)} N m; at home J2 {tau[0,1]:.2f} N m")
     print(f"wrote {out}\\J1..J6.csv and results/step6_motion_reference_design.csv")
+
+
+def step5_expressions(unit="deg"):
+    """Exact SOLIDWORKS Motion expressions of the same trajectory.
+    SW STEP5(x, x0, h0, x1, h1) = h0 + (h1-h0) * s^3 (10 - 15 s + 6 s^2), s = (x-x0)/(x1-x0):
+    the same quintic as quintic() above, so each joint is a sum of two STEP5 terms.
+    Used instead of Data Points because SW 2025 mixed up the spline data of
+    neighbouring motors when they were created through the API."""
+    t, Q, _, _, segs, q_pick, q_box = build_profile()
+    t1 = segs[1][0][-1]
+    t2 = segs[2][0][-1]
+    k = np.degrees(1.0) if unit == "deg" else 1.0
+    out = []
+    for j in range(6):
+        a, b = q_pick[j] * k, (q_box[j] - q_pick[j]) * k
+        out.append(f"STEP5(TIME, 0.5, 0, {t1:.10f}, {a:.10f}) + STEP5(TIME, {t1:.10f}, 0, {t2:.10f}, {b:.10f})")
+    return out, (0.5, t1, t2)
+
+
+def step5_eval(expr_terms, tt):
+    """Evaluate the STEP5 sum (for the self-check against build_profile)."""
+    def st5(x, x0, h0, x1, h1):
+        s = np.clip((x - x0) / (x1 - x0), 0, 1)
+        return h0 + (h1 - h0) * s**3 * (10 - 15 * s + 6 * s**2)
+    return sum(st5(tt, *p) for p in expr_terms)

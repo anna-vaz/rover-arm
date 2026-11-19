@@ -53,6 +53,43 @@ def link_of(name):
     return None
 
 
+def leaf_inertia_scale(c):
+    """SOLIDWORKS GetMomentOfInertia ignores a mass override: it returns the inertia
+    of volume x density (default 1000 kg/m^3 when no material is assigned). Scale it
+    to the overridden mass. Parts with a real material give exactly 1."""
+    mp = c["mass"]
+    if "volume" not in mp or not mp.get("volume"):
+        return 1.0
+    rho = 1000.0 if not c.get("material") else mp["density"]
+    return mp["mass"] / (mp["volume"] * rho)
+
+
+def link_inertia(comp):
+    """Inertia about the link CoM (component frame), rebuilt from the leaf parts with
+    the override scaling and the parallel-axis theorem."""
+    mp = comp["mass"]
+    kids = list(leaves(comp)) if comp.get("children") else [comp]
+    M = sum(k["mass"]["mass"] for k in kids)
+    assert abs(M - mp["mass"]) < 1e-6 * max(1, M), f"leaf masses {M} != link {mp['mass']}"
+    c = np.array(mp["com"])
+    I = np.zeros((3, 3))
+    for k in kids:
+        km = k["mass"]
+        if not km.get("I_com"):
+            continue
+        r = np.array(km["com"]) - c
+        I += leaf_inertia_scale(k) * np.array(km["I_com"]).reshape(3, 3) + km["mass"] * (r @ r * np.eye(3) - np.outer(r, r))
+    return I
+
+
+def leaves(c):
+    if c.get("children"):
+        for k in c["children"]:
+            yield from leaves(k)
+    else:
+        yield c
+
+
 def check(data, verbose=True):
     for k in RES:
         RES[k] = 0
@@ -100,7 +137,7 @@ def check(data, verbose=True):
         t = np.array(cs[0]["transform"], float)
         R, p = t[:9].reshape(3, 3), t[9:12]
         com = np.array(mp["com"]) @ R + p                     # SW row-vector convention
-        I = np.array(mp["I_com"]).reshape(3, 3) if mp.get("I_com") else np.zeros((3, 3))
+        I = link_inertia(cs[0])
         I = R.T @ I @ R
         m_lay, c_lay = lay[L]
         dm = mp["mass"] / m_lay - 1

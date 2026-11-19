@@ -106,3 +106,50 @@ The CAD is 21 % heavier at the shoulder than the step-3 sizing assumed. Two thin
 **J2 is the joint to watch.** Its margins are 1.26 on the continuous rating and 1.17 on the peak. Any further mass added beyond the wrist costs about 9.5 N·m of shoulder torque per kg.
 
 **J6 (AK45-36) back-drives at 0.8 N·m.** With the power off, a 3 N·m panel torque would turn it. That is acceptable, because J6 holds nothing against gravity.
+
+### 6b: Motion Study, joint torques vs the Python dynamics (`cad/sw/MotionStudyRun.cs`, `step6_verify.py`, `step6b_motion_kinematics.py`)
+
+**Set-up.** This was built by script; the GUI equivalent is in 6.1, with two changes found while doing it.
+- Study "PickStow": Motion Analysis, 16.09 s, 100 frames/s, accuracy 1e-5, gravity −Y. The HOME mates stay suppressed.
+- Six rotary motors. Each sits on the child link's hinge face, relative to the parent link, driving Displacement.
+- **Motion = Expression, not Data Points.** For each joint I used `STEP5(TIME, 0.5, 0, 6.125, q_pick) + STEP5(TIME, 6.125, 0, 15.587, q_stow − q_pick)`; the values are in `cad/motion/expr_deg.txt`.
+  - STEP5 is exactly the quintic used in `motion_profiles.py`. Evaluated in Python, the expression matches the trajectory to 4e-10°.
+  - It is also exact in velocity and acceleration, unlike a spline through samples.
+- **Motor directions:** J1, J2, J4, J5 and J6 are reversed, because their hinge-face normals point against the DH axes. J3 is not reversed. The direction of each motor was found from the link poses in a first run.
+
+**Check 1, kinematics.** At 65 instants, each link's orientation is read from SOLIDWORKS and the joint angles are extracted from it.
+
+| Joint | Max angle error vs profile | Max rotation off the joint axis |
+|---|---|---|
+| J1 / J2 / J3 | 0.009 / 0.006 / 0.008° | 0.0000° |
+| J4 / J5 / J6 | 0.027 / 0.003 / 0.027° | 0.0000° |
+
+So every joint turns about its own axis only, by the planned angle. The largest error, 0.027°, is on the fastest joints (60°/s). It equals a timing offset of 0.5 ms, below one solver frame (10 ms).
+
+**Check 2, torques.** The SOLIDWORKS motor torques are compared with the Python RNEA (same code as steps 3–4) fed the CAD mass properties.
+
+| Joint | Static at home, Python / SW (N·m) | Peak torque | Dynamic part of the torque | Max \|SW − Python\| | as % of the dynamic part |
+|---|---|---|---|---|---|
+| J1 | 0.000 / 0.000 | 0.408 | 0.408 | 0.0003 | 0.07 % |
+| J2 | 53.369 / 53.369 | 53.37 | 0.441 | 0.0022 | 0.50 % |
+| J3 | 24.849 / 24.849 | 24.85 | 0.392 | 0.0014 | 0.35 % |
+| J4 | 0.004 / 0.004 | 0.820 | 0.054 | 0.0001 | 0.13 % |
+| J5 | 4.857 / 4.857 | 4.86 | 0.098 | 0.0003 | 0.29 % |
+| J6 | 0.000 / 0.000 | 0.0023 | 0.0023 | 0.00001 | 0.46 % |
+
+**All six joints pass.** The "dynamic part" is the torque minus its gravity-only value. The errors are reported against it because on J2, J3 and J5 gravity is 99 % of the torque and would hide an inertia error. Two independent multibody implementations agree on the CAD's masses, centres of mass, inertias and joint axes. That is the check on the step-3/4 torque model.
+
+![Motion Study vs Python](../figures/step6_motion_compare.png)
+
+**What the check found**
+1. **A mass-property bug in my CAD reader.** On the first pass the J6 torque from SOLIDWORKS was twice the Python value.
+   - Cause: for a *part* with a mass override, `GetMomentOfInertia` returns the inertia of volume × 1000 kg/m³, not of the overridden mass. The 2 kg payload cube was read as 0.00013 kg·m² instead of 0.0012 (hand: m·(a² + b²)/12 = 2 × 0.0072 / 12).
+   - The link sub-assemblies were not affected: their mass properties are scaled correctly. Rebuilding every link from its scaled parts reproduces the sub-assembly values exactly.
+   - Fix: `check_cad.py` now scales each part's inertia by m / (V·ρ).
+   - Effect on step 6a: at most 0.01 N·m (J5 peak 5.84 → 5.85). All margins are unchanged.
+2. **SOLIDWORKS API traps.** These are documented in the script so the study can be rebuilt.
+   - Data-point motors take radians through the API.
+   - Several times a spline motor played a *neighbouring* joint's data, even though each motor read back correctly.
+   - A saved study re-binds some motors to the wrong joints when it is reopened.
+
+   So the results are taken in the session that builds the study, and the study copy is closed without saving. If you rebuild it in the GUI, check the motion of each joint before reading any torque.

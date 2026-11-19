@@ -16,3 +16,6 @@ references/pages/
 *.CWT
 cad/**/*-Static*
 results/motion_selftest/
+
+# Motion Study scratch copy (built and solved by cad/sw/MotionStudyRun.cs, never saved)
+cad/asm/rover_arm_motion.SLDASM

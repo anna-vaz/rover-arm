@@ -35,7 +35,10 @@ public static class CadCheck
             double[] c = (double[])mp.CenterOfMass;
             double[] I = null;
             try { I = (double[])mp.GetMomentOfInertia(0); } catch (Exception) { }
-            return "{\"mass\":" + F(mp.Mass) + ",\"com\":" + Arr(c) + ",\"I_com\":" + Arr(I) + "}";
+            // volume and density are recorded because GetMomentOfInertia ignores a mass override:
+            // the inertia it returns belongs to volume * density, not to the overridden mass
+            return "{\"mass\":" + F(mp.Mass) + ",\"com\":" + Arr(c) + ",\"I_com\":" + Arr(I) +
+                   ",\"volume\":" + F(mp.Volume) + ",\"density\":" + F(mp.Density) + "}";
         }
         catch (Exception e) { return "{\"error\":" + Q(e.Message) + "}"; }
     }

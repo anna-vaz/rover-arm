@@ -1,0 +1,14 @@
+J1 load True feature RotaryMotor1 reverse True | expression set
+J2 load True feature RotaryMotor1 reverse True | expression set
+J3 load True feature RotaryMotor1 reverse False | expression set
+J4 load True feature RotaryMotor1 reverse True | expression set
+J5 load True feature RotaryMotor1 reverse True | expression set
+J6 load True feature RotaryMotor1 reverse True | expression set
+motion features in the study: 7
+  RotaryMotor2 [AEMRotationalMotor]
+  Gravity [AEMGravity]
+  RotaryMotor3 [AEMRotationalMotor]
+  RotaryMotor5 [AEMRotationalMotor]
+  RotaryMotor4 [AEMRotationalMotor]
+  RotaryMotor6 [AEMRotationalMotor]
+  RotaryMotor1 [AEMRotationalMotor]

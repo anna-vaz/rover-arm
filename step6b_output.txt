@@ -1,0 +1,32 @@
+
+A. FEA inputs and hand predictions (mass properties: CAD (results/cad_link_params.json))
+----------------------------------------------------------------------------------------
+L2_upper_arm: fixture faces bolted to the J2 output (lug_J2 face at Z 35)
+   remote load at [390. 120.   0.] mm: F [  0.  -56.6   0. ] N, M [ -0.06   0.   -24.85] N m
+   remote masses: harness_upper 0.15 kg at [200.0, 120.0, 80.0], J3_module 1.15 kg at [390.0, 120.0, 0.0]
+   expected reaction: F [-0.  78.2 -0. ] N, M [-0.63 -0.   53.37] N m (link 2.206 kg)
+L3_forearm: fixture faces bolted to the J3 output (lug_J3 face at Z -35)
+   remote load at [790. 120.   0.] mm: F [  0.  -42.1   0. ] N, M [-0.    0.   -4.78] N m
+   remote masses: harness_fore 0.15 kg at [550.0, 120.0, 0.0], J4_module 0.75 kg at [690.0, 120.0, 0.0]
+   expected reaction: F [-0.  56.6 -0. ] N, M [ 0.06 -0.   24.85] N m (link 1.474 kg)
+hand: upper tube root moment 45.4 N m -> sigma 6.4 MPa; torsion from the 80 mm offset 4.5 N m -> tau 0.32 MPa; free-span deflection 0.058 mm (lugs/sockets add compliance -> FEA expected higher)
+
+B. Motion Study comparison
+--------------------------
+joint sign static py static sw  max err  rms err    peak  verdict
+J1      +1     0.000    -0.000    0.000    0.000    0.41  PASS
+J2      +1    53.369    53.369    0.002    0.000   53.37  PASS
+J3      +1    24.849    24.849    0.001    0.000   24.85  PASS
+J4      +1     0.004     0.004    0.000    0.000    0.82  PASS
+J5      +1     4.857     4.857    0.000    0.000    4.86  PASS
+J6      +1     0.000    -0.000    0.000    0.000    0.05  PASS
+ALL PASS
+Kinematics: SOLIDWORKS joint angle vs profile (deg), 65 instants 0..16 s
+joint  sign   max |err|   max off-axis   range simulated
+J1    +1      0.0093         0.0000    -180.00 ..     0.00   OK
+J2    +1      0.0055         0.0000      -2.90 ..    86.32   OK
+J3    +1      0.0083         0.0000    -113.37 ..     0.00   OK
+J4    +1      0.0267         0.0000    -180.00 ..     0.00   OK
+J5    +1      0.0032         0.0000       0.00 ..    72.95   OK
+J6    +1      0.0267         0.0000    -180.00 ..   180.00   OK
+kinematics OK; motor sign vs DH axis: [1, 1, 1, 1, 1, 1]
