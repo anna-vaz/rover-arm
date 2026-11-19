@@ -19,3 +19,9 @@ results/motion_selftest/
 
 # Motion Study scratch copy (built and solved by cad/sw/MotionStudyRun.cs, never saved)
 cad/asm/rover_arm_motion.SLDASM
+
+# Link FEA: model copies, clamp flanges and solver files (rebuilt by step6c scripts); raw node exports
+cad/fea/
+results/fea/*.csv
+results/fea/*.bmp
+results/fea/*.png

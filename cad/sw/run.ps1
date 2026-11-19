@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 $here  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $redist = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist'
 $refs = @("$redist\SolidWorks.Interop.sldworks.dll", "$redist\SolidWorks.Interop.swconst.dll",
-          "$redist\SolidWorks.Interop.swmotionstudy.dll", "System.Core")
+          "$redist\SolidWorks.Interop.swmotionstudy.dll", "$redist\SolidWorks.Interop.cosworks.dll", "System.Core")
 foreach ($r in $refs) { if ($r -like "*.dll") { [void][System.Reflection.Assembly]::LoadFrom($r) } }
 $lines = Get-Content "$here\$Step.cs"
 $usings = $lines | Where-Object { $_ -match '^using [\w\.]+;' } | Sort-Object -Unique

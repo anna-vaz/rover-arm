@@ -1,0 +1,27 @@
+FEA L3_flange_h2.5  20/11/2026 12:30:31 AM
+loads: SEAT 660,120,0,0,-49.504503,0,-0.003668,0,-10.478494 | HARNESS 550,120,0,0,-1.4715,0,0,0,0
+components: mount_J4, lug_J3, harness_fore, J4_module, fore_tube
+  suppressed J4_module -> state 0
+  suppressed harness_fore -> state 0
+inserted flange_J3.SLDPRT, mass 0.1415 kg
+structure mass (unsuppressed parts) 0.7150 kg -> weight 7.014 N
+fixture faces 1 (3063 mm2), seat faces 1 (4712 mm2), harness faces 1 (35186 mm2)
+fixture err 0
+gravity err 0 / end 0
+seat load (rigid): end-edit err 0; read back F (0.0000, -49.5045, 0.0000) M (-0.0037, 0.0000, -10.4785) at (660.00, 120.00, 0.00) unit 0, conn req 0
+harness load (distributed): end-edit err 0; read back F (0.0000, -1.4715, 0.0000) M (0.0000, 0.0000, 0.0000) at (550.00, 120.00, 0.00) unit 0, conn req 1
+tube mesh control 2 mm err 0
+mesh err 0, nodes 191880, elements 111208, 8 s
+solve err 0, 31 s
+max URES 0.10293 mm (node 156241); max von Mises 11.010 MPa (node 145172)
+GetNodes: 767520 values for 191880 nodes (stride 4); first: 1, 0.415, 0.12, -0.035, 2, 0.414876, 0.117511, -0.035
+  node 1: table (415.000, 120.000, -35.000) vs GetNodeLocation (415.000, 120.000, -35.000) mm
+  node 95940: table (421.150, 157.273, -38.999) vs GetNodeLocation (421.150, 157.273, -38.999) mm
+  node 191880: table (660.000, 118.839, 9.932) vs GetNodeLocation (660.000, 118.839, 9.932) mm
+reaction array length 1726920 (first 10: 1, 0, 0, 0, 1E-33, 0, 0, 0, 1E-33, 2)
+reaction nodes with force: 2175
+  mount_J4: 10708 surface nodes, max vM 3.190 MPa
+  lug_J3: 23252 surface nodes, max vM 11.010 MPa
+  fore_tube: 46704 surface nodes, max vM 9.556 MPa
+  flange: 5364 surface nodes, max vM 10.370 MPa
+done 20/11/2026 12:32:24 AM

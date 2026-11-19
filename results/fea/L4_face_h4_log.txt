@@ -1,0 +1,20 @@
+FEA L4_face_h4  20/11/2026 12:10:05 AM
+loads: SEAT 790,120,-30,0,-40.186976,0,1.234879,0,-4.857169
+components: wrist_yoke, J5_module
+  suppressed J5_module -> state 0
+structure mass (unsuppressed parts) 0.1998 kg -> weight 1.960 N
+fixture faces 1 (3569 mm2), seat faces 1 (5531 mm2), harness faces 0 (0 mm2)
+fixture err 0
+gravity err 0 / end 0
+seat load (rigid): end-edit err 0; read back F (0.0000, -40.1870, 0.0000) M (1.2349, 0.0000, -4.8572) at (790.00, 120.00, -30.00) unit 0, conn req 0
+mesh err 0, nodes 16011, elements 9480, 1 s
+solve err 0, 2 s
+max URES 0.00284 mm (node 15280); max von Mises 7.679 MPa (node 14913)
+GetNodes: 64044 values for 16011 nodes (stride 4); first: 1, 0.73, 0.12, 0.01, 2, 0.73, 0.11658, 0.00939693
+  node 1: table (730.000, 120.000, 10.000) vs GetNodeLocation (730.000, 120.000, 10.000) mm
+  node 8005: table (782.992, 97.043, -36.000) vs GetNodeLocation (782.992, 97.043, -36.000) mm
+  node 16011: table (730.000, 118.264, 9.848) vs GetNodeLocation (730.000, 118.264, 9.848) mm
+reaction array length 144099 (first 10: 1, 0, 0, 0, 1E-33, 0, 0, 0, 1E-33, 2)
+reaction nodes with force: 1002
+  wrist_yoke: 6456 surface nodes, max vM 7.679 MPa
+done 20/11/2026 12:10:29 AM

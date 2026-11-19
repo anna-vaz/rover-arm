@@ -153,3 +153,74 @@ So every joint turns about its own axis only, by the planned angle. The largest 
    - A saved study re-binds some motors to the wrong joints when it is reopened.
 
    So the results are taken in the session that builds the study, and the study copy is closed without saving. If you rebuild it in the GUI, check the motion of each joint before reading any torque.
+
+### 6c: link FEA (`step6c_fea_setup.py`, `cad/sw/FeaLink.cs`, `cad/sw/FeaFlange.cs`, `step6c_fea.py`)
+
+**Load case.** Static carry with the arm stretched out horizontally (the CAD home pose), 1 g, 2 kg payload. This is the case that gives the largest gravity moment at J2 and J3.
+
+**Model, for each of L2 (upper arm), L3 (forearm) and L4 (wrist yoke)**
+- **Structure:** the link's own 6061-T6 parts, using their real geometry.
+- **Drive modules and harness rods suppressed.** Simulation ignores mass overrides, so these parts are taken out and their weight is applied as loads:
+  - the module on the far seat, plus everything beyond the link, becomes one rigid remote load on the seat face (force and moment about the joint axis);
+  - the harness becomes a distributed remote load on the tube bore.
+- **Contacts:** global bonded (tubes glued or pinned into their sockets).
+- **Mesh:** standard mesher, quadratic elements, 4 mm and 2.5 mm, with 2 mm elements on the tubes.
+- **Joint fixture, three variants:**
+  1. *clamp flange* (the realistic case): a steel annulus that stands in for the harmonic drive's output flange. It is bonded to the lug plate over Ø90/Ø50 (J2) or Ø80/Ø50 (J3), and the fixture is on its far face. These flange sizes are **ASSUMED**; they sit inside the drive envelopes. On L4 the yoke disc is the flange, so the whole disc face is fixed.
+  2. *whole face fixed*: too stiff, because it also clamps plate area outside the drive.
+  3. *bore only*: too soft, as if the plate were not clamped at all.
+
+**Check 1, reaction sum = applied loads.** Every run, all 13 of them, meets the gate (0.5 %) with a difference below 0.01 %. Examples: L2 F_y 78.245 N and M_z 53.369 N·m about the J2 axis, which equals the J2 gravity torque from 6a and 6b. With the clamp flange, the flange's 2.0 N weight is added to the expected value.
+
+**Check 2, stress (FS 2 on 276 MPa means ≤ 138 MPa).**
+
+| Link | Realistic fixture, h 2.5 mm | Where | FS on yield | Worst bracket |
+|---|---|---|---|---|
+| L2 | 22.0 MPa | lug_J2 neck, where it meets the socket (sharp CAD corner) | **12.5** | 21.2 MPa (bore only) |
+| L3 | 11.0 MPa | lug_J3 neck corner at the plate | 25 | 11.9 MPa |
+| L4 | 11.1 MPa | wrist-yoke web-to-plate corner (the web flagged in step 5) | 25 | 11.1 MPa |
+
+- The peaks sit on sharp re-entrant edges. Refining the mesh raises them by 2–44 %, which is the signature of a zero-radius corner. The R3 milling fillets needed for manufacture will cap them.
+- Even taking these peaks at face value, every link is at least 6× stronger than needed. The tubes see 5 MPa.
+- **Strength is not a concern anywhere.** Mass can come out of the necks and plates, as long as stiffness is kept (see check 4).
+
+**Check 3, hand calculation of the tube stress.** At mid-span, beam theory (bending plus torsion from the 80 mm offset) is compared with the FEA's maximum surface stress at the same section.
+
+| | Hand | FEA |
+|---|---|---|
+| Upper tube, x = 250 | 4.96 MPa | 5.35–5.38 MPa (ratio 1.08) |
+| Forearm tube, x = 550 | 3.15 MPa | 3.27–3.35 MPa (ratio 1.04–1.06) |
+
+The 4–8 % gap is the tube's own weight and the shear stress, which the hand formula leaves out.
+
+**Check 4, stiffness: TCP sag (requirement R-11 ≤ 3 mm).** The FEA gives the translation and rotation of each link's distal seat. From those, the sag each link causes at the TCP is computed (x = 970 mm).
+
+| Contribution | Clamp flange (realistic) | Whole face | Bore only |
+|---|---|---|---|
+| L2 upper arm | 1.12 mm | 0.78 | 1.16 |
+| L3 forearm | 0.18 | 0.12 | 0.20 |
+| L4 wrist yoke | 0.01 | 0.01 | 0.06 |
+| **Structure total** | **1.31 mm** | 0.91 | 1.42 |
+| Gear wind-up at the CAD torques (J2 1.19, J3 0.67, J5 0.11) | 1.97 | 1.97 | 1.97 |
+| **Total TCP sag** | **3.28 mm (FAIL by 0.28)** | 2.87 | 3.38 |
+
+- **Independent check:** step 5's beam model (tubes spanning joint to joint) with the CAD masses gives 0.94 mm for the structure. That matches the whole-face FEA (0.91 mm, ratio 0.96). Step 5 predicted 2.77 mm in total, using the lighter pre-CAD masses.
+- **Why the real joint is softer:** in L2 the seat rotates 1.35 mrad, against 0.59 mrad for the bare tube.
+  - The extra 0.77 mrad is in the lugs. Because the tube is offset 80 mm in Z (for clearance), the 53 N·m joint moment passes through each neck as **torsion**.
+  - Hand estimate for the lug_J2 neck (30 × 50 mm section, 39 mm long, G = 26 GPa): θ = T·L/(G·J) ≈ 53 N·m × 39 mm / (26 GPa × 2.8e5 mm⁴) ≈ **0.28 mrad**. The mount_J3 neck at the other end adds about 0.13 mrad. The rest comes from plate bending around the window between the clamp and the neck.
+- **Verdict.** Strength passes with a big margin, but stiffness misses R-11 by 0.28 mm (9 %) once the drive flange is modelled realistically.
+- **Where to gain it:** the L2 lugs. Options:
+  - a longer or boxed neck (torsion stiffness grows with the cube of the section's smaller side);
+  - closing the lug_J2 window;
+  - a thicker lug_J2 plate.
+
+  The cost is a few tens of grams, which the strength margin pays for elsewhere. This goes into the design iteration.
+- **Question for the team:** does R-11 apply before or after software gravity compensation? This was already on the list. The sag is static and repeatable, so the controller can model and remove it.
+
+**Sensitivity**
+
+| Variation | Peak stress | TCP sag |
+|---|---|---|
+| Mesh 4 → 2.5 mm | +2 to +5 % with the clamp flanges (+15 to +44 % on corners touching a fixed face) | changes by < 1 % |
+
+![Link FEA](../figures/step6c_fea.png)
