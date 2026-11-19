@@ -167,7 +167,7 @@ def check(data, verbose=True):
     lay_parts = {p[0]: p for p in PARTS}
     for L, cs in sorted(by_link.items()):
         for ch in cs[0].get("children", []):
-            base = ch["name"].rsplit("-", 1)[0]
+            base = ch["name"].split("/")[-1].rsplit("-", 1)[0]
             if base not in lay_parts:
                 say("WARN", f"{ch['name']}: not in the layout part list (fine if intentional)")
                 continue

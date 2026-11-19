@@ -43,7 +43,7 @@ public static class CadCheck
     public static void Run(string outDir)
     {
         string path = System.Environment.GetEnvironmentVariable("ARM_ASM");
-        if (string.IsNullOrEmpty(path)) path = @"D:\Projects\rover-arm\cad\rover_arm.SLDASM";
+        if (string.IsNullOrEmpty(path)) path = @"D:\Projects\rover-arm\cad\asm\rover_arm.SLDASM";
         var sw = (SldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
         sw.Visible = true;
         int err = 0, warn = 0;
