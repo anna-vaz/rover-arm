@@ -160,13 +160,13 @@
       "part": "wrist_yoke",
       "link": 4,
       "material": "6061-T6",
-      "mass_kg": 0.1689,
+      "mass_kg": 0.1924,
       "com_mm": [
-        745.6,
+        743.5,
         120.0,
-        -12.7
+        -15.1
       ],
-      "note": "on the J4 output; side plate carries the J5 stator"
+      "note": "disc on the J4 output + web + side plate carrying the J5 stator (rev B: web added, plate reaches X 720)"
     },
     {
       "part": "J5_module",
@@ -184,11 +184,11 @@
       "part": "J6_bracket",
       "link": 5,
       "material": "6061-T6",
-      "mass_kg": 0.1388,
+      "mass_kg": 0.1324,
       "com_mm": [
-        820.0,
+        819.6,
         120.0,
-        16.8
+        17.5
       ],
       "note": "on the J5 output; flange carries the AK45-36"
     },
@@ -263,19 +263,19 @@
       ]
     },
     "L4_wrist": {
-      "mass_kg": 0.9189,
+      "mass_kg": 0.9424,
       "com_mm": [
-        781.8,
+        780.5,
         120.0,
-        -2.3
+        -3.1
       ]
     },
     "L5_tool_roll": {
-      "mass_kg": 0.5378,
+      "mass_kg": 0.5314,
       "com_mm": [
-        849.9,
+        850.1,
         120.0,
-        4.3
+        4.4
       ]
     },
     "L6_gripper": {
@@ -295,6 +295,6 @@
       ]
     }
   },
-  "arm_total_kg": 8.3916,
+  "arm_total_kg": 8.4087,
   "z_upper_tube_mm": 80.0
 }
