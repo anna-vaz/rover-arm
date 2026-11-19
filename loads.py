@@ -29,10 +29,12 @@ def gvec(alpha, phi):
 
 
 # =========================================================== C. static worst case
-def static_worst(dyn, Tm=np.eye(6), n=5000, rng=None):
+def static_worst(dyn, Tm=np.eye(6), n=5000, rng=None, dyn_push=None):
     """Max |tau_i| over: (carry) any q within limits, rover tilt <= 30 deg any
     direction, payload as set in dyn; (push) every panel pose, no payload,
-    +-50 N along the tool, +-3 N m about it, tilt <= 30 deg."""
+    +-50 N along the tool, +-3 N m about it, tilt <= 30 deg.
+    dyn_push: dynamics without payload for the push case (default: rebuilt
+    from dyn.mm with payload 0 -- only possible for MassModel-based dyn)."""
     rng = rng or np.random.default_rng(3)
     lo, hi = arm.qmin.copy(), arm.qmax.copy()
     phis = np.linspace(0, 2 * np.pi, 36, endpoint=False)
@@ -66,8 +68,8 @@ def static_worst(dyn, Tm=np.eye(6), n=5000, rng=None):
     carry = worst.copy()
     # push case: panel poses, no payload
     pay = dyn.mm.payload
-    dyn_np = ArmDynamics(arm, MassModel(**{**dyn.mm.__dict__, "payload": 0.0}),
-                         dyn.I_rotor)
+    dyn_np = dyn_push if dyn_push is not None else ArmDynamics(
+        arm, MassModel(**{**dyn.mm.__dict__, "payload": 0.0}), dyn.I_rotor)
     push = np.zeros(6)
     for T in panel_T[::3]:
         q = best_in_cone(arm, T, 0)[0]

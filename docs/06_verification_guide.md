@@ -76,3 +76,33 @@ After the CAD check, I can write a URDF from `results/cad_link_params.json` and 
 .venv/Scripts/python.exe step6_verify.py --selftest   # FEA inputs + comparison self-test
 .venv/Scripts/python.exe step6_verify.py              # after the CAD and the Motion exports exist
 ```
+
+## Results
+
+### 6a: worst-case joint torques with the CAD mass properties (`step6a_cad_torques.py`)
+
+Same load cases and search as steps 3/4. The only change is that each link's mass, centre of mass and inertia now come from the SOLIDWORKS model (`results/cad_link_params.json`). The arm is 8.688 kg, plus the 2 kg payload.
+
+| Check | Value |
+|---|---|
+| RNEA gravity at home vs hand statics Σ m·g·x (J2 / J3 / J5) | 53.369 / 24.849 / 4.857 N·m, difference ≤ 7e-15 |
+| Search vs straight-arm hand formula (J1 = sin30·g·Σ m·x, J2, J3, J5) | ratio 1.0001 / 1.0000 / 1.0000 / 1.0000 |
+
+| Joint | Part | Worst static S (step 3 → CAD) | Peak P | Cont / S | Peak / 1.5P | Hold / S |
+|---|---|---|---|---|---|---|
+| J1 | CSF-20-100 | 22.1 → **26.7** | 31.6 | 1.50 | 1.73 | 1.87 |
+| J2 | CSF-25-100 | 44.1 → **53.4** | 61.6 | **1.26** | **1.17** | 1.87 |
+| J3 | CSF-20-100 | 26.6 → **29.0** (push governs) | 33.5 | 1.38 | 1.63 | 3.45 |
+| J4 | cycloid 25:1 | 4.3 → 4.9 | 4.9 | 2.06 | 2.73 | 2.57 |
+| J5 | cycloid 25:1 | 4.3 → 4.9 | 5.8 | 2.06 | 2.28 | 2.57 |
+| J6 | AK45-36 | 3.0 → 3.0 | 3.0 | 2.67 | 5.28 | 0.27 (no hold required) |
+
+**Every part passes.** The criteria are the same as in step 4: continuous rating ≥ S, peak rating ≥ 1.5 P, and brake hold ≥ 1.2 S on J1–J3.
+
+The CAD is 21 % heavier at the shoulder than the step-3 sizing assumed. Two things cause this:
+- the stiffer 70 × 2 / 60 × 2 tubes from step 5;
+- the real lugs, which add necks, gussets and cable holes (+0.3 kg).
+
+**J2 is the joint to watch.** Its margins are 1.26 on the continuous rating and 1.17 on the peak. Any further mass added beyond the wrist costs about 9.5 N·m of shoulder torque per kg.
+
+**J6 (AK45-36) back-drives at 0.8 N·m.** With the power off, a 3 N·m panel torque would turn it. That is acceptable, because J6 holds nothing against gravity.
