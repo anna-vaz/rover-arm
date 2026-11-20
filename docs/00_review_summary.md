@@ -36,7 +36,7 @@ A walk-through of the whole process for review. Read it in order. Each section s
 
 **Derived numbers (each checked a second way)**
 - **Payload.**
-  - The worst rock is a 150 × 100 × 80 mm ellipsoid: 628 cm³ (Monte Carlo check 629). In basalt-like rock that is **1.70 kg**.
+  - The worst rock is a 150 × 100 × 80 mm ellipsoid: 628 cm³ (Monte Carlo check 629). At 2700 kg/m³ (an ASSUMED rock density) that is **1.70 kg**.
   - Design payload is **2.0 kg**, plus an ASSUMED 0.8 kg gripper.
   - Probe volume was found analytically and again by integrating its revolved profile (difference 1e-6).
 - **Reach.** The farthest target is the electromagnet face, 0.684 m from the mount to the wrist centre.
