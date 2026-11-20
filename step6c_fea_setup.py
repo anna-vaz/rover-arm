@@ -27,6 +27,7 @@ g = np.array([0, -G, 0])
 LINK_OF = {"L0": 0, "L1": 1, "L2": 2, "L3": 3, "L4": 4, "L5": 5, "L6": 6, "pa": 7}
 
 CASES = {
+    "L1": dict(fix_pt=(0, 39, 0), seat_module="J2_module", load_pt=(0, 120, -29), harness=None),
     # link: (fixture reference point mm, distal seat module, seat load point mm, harness part, tube bore)
     "L2": dict(fix_pt=(0, 120, 35), seat_module="J3_module", load_pt=(390, 120, 35), harness="harness_upper"),
     "L3": dict(fix_pt=(390, 120, -35), seat_module="J4_module", load_pt=(660, 120, 0), harness="harness_fore"),

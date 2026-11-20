@@ -44,8 +44,21 @@ if tag.startswith("L2"):
           ("mount neck Z 60..65", (part == "mount_J3") & (Z > 60) & (Z < 65) & (np.abs(Y - 120) > 30)),
           ("mount plate under neck X300..340", (part == "mount_J3") & (Z < 41.01) & (X < 340) & (X > 300)),
           ("mount seat ring r<45 (J3)", (part == "mount_J3") & (Z < 35.01) & (np.hypot(X - 390, Y - 120) < 45))]
+elif tag.startswith("L1"):
+    T = part == "turntable"
+    st = [("J1 clamp ring (fixed)", part == "flange"),
+          ("disc inside clamp r<40", T & (Y < 55.01) & (np.hypot(X, Z) < 40)),
+          ("disc rim -Z side (under cheek) r>42, Z<-25", T & (Y < 55.01) & (np.hypot(X, Z) > 42) & (Z < -25)),
+          ("disc rim +Z side r>42, Z>25", T & (Y < 55.01) & (np.hypot(X, Z) > 42) & (Z > 25)),
+          ("cheek root Y 55..60", T & (Y > 55) & (Y < 60) & (Z < -34.9)),
+          ("gussets", T & (Z > -34.9) & (Y > 55.01)),
+          ("cheek below window Y 60..63", T & (Y >= 60) & (Y < 63) & (Z < -34.9)),
+          ("cheek beside window Y 63..85", T & (Y >= 63) & (Y < 85) & (Z < -34.9) & (np.abs(X) > 22)),
+          ("cheek above window Y 85..95", T & (Y >= 85) & (Y < 95) & (Z < -34.9)),
+          ("cheek top Y>140", T & (Y > 140) & (Z < -34.9)),
+          ("J2 stator ring (load)", part == "flange2s")]
 else:
-    raise SystemExit("only L2 stations defined")
+    raise SystemExit("no stations for " + tag)
 
 print(f"{tag}: rigid-fit rotations [mrad] per station (theta_z = the sag-relevant one)")
 prev = None

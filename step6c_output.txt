@@ -1,5 +1,23 @@
 Step 6c -- link FEA (static carry at full reach, 1 g, 2 kg payload)
 
+== L1_flange_h2.5
+   reaction F (-0.000, 100.493, 0.000) N  expected Fy 100.493  err 0.00%; Mz about fixture ref 53.826 N m expected 53.826  err 0.00%  PASS
+   max vM 56.70 MPa; hot spots:
+        43.91 MPa  turntable   at [22.0, 80.0, -35.0]
+        32.72 MPa  turntable   at [39.5, 84.4, -33.9]
+        19.47 MPa  turntable   at [-21.9, 81.0, -41.0]
+        15.09 MPa  turntable   at [-28.8, 45.0, -28.5]
+   peak away from the fixture (>3 mm): 43.91 MPa in turntable at [22.0, 80.0, -35.0] -> FS on yield 6.3 (need >= 2.0)
+   distal seat: uy -5.6 um, rotation -0.1762 mrad -> TCP sag from this link -176.6 um
+== L1_flange_h4
+   reaction F (-0.000, 100.493, 0.000) N  expected Fy 100.493  err 0.00%; Mz about fixture ref 53.826 N m expected 53.826  err 0.00%  PASS
+   max vM 47.26 MPa; hot spots:
+        30.94 MPa  turntable   at [22.0, 78.0, -35.0]
+        26.08 MPa  turntable   at [39.5, 84.1, -33.3]
+        16.97 MPa  turntable   at [-22.0, 80.0, -41.0]
+        11.81 MPa  turntable   at [-30.0, 45.0, -28.8]
+   peak away from the fixture (>3 mm): 30.94 MPa in turntable at [22.0, 78.0, -35.0] -> FS on yield 8.9 (need >= 2.0)
+   distal seat: uy -5.4 um, rotation -0.1729 mrad -> TCP sag from this link -173.1 um
 == L2_bore_h4
    reaction F (-0.000, 80.550, -0.000) N  expected Fy 80.550  err 0.00%; Mz about fixture ref 53.826 N m expected 53.826  err 0.00%  PASS
    max vM 21.38 MPa; hot spots:
@@ -128,6 +146,8 @@ Sensitivity
    L2 clamp flange mesh 4 -> 2.5 mm: peak 21.19 -> 14.16 MPa (-33.2%), TCP sag -652.4 -> -655.2 um
    L3 fixture whole face -> clamp flange: peak 7.62 -> 10.82 MPa, TCP sag -122.3 -> -183.5 um
    L3 clamp flange mesh 4 -> 2.5 mm: peak 10.82 -> 11.01 MPa (+1.8%), TCP sag -183.5 -> -184.6 um
+
+(+ L1 turntable, J1 clamp -> J2 stator ring: 177 um at the TCP -> TOTAL incl. L1 3.00 mm)
 
 REALISTIC JOINTS (clamp flanges on L2/L3, disc face on L4): structure sag 847 um (beam model with CAD masses 943 um); + gear wind-up J2 1.20, J3 0.67, J5 0.11 mm -> TOTAL 2.82 mm vs 3 mm (PASS)
 

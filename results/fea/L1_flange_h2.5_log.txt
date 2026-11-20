@@ -1,0 +1,24 @@
+FEA L1_flange_h2.5  20/11/2026 10:46:33 AM
+loads: SEAT 0,120,-29,0,-93.695575,0,3.47545,0,-53.825921
+components: turntable, J2_module
+  suppressed J2_module -> state 0
+inserted flange_J1.SLDPRT, mass 0.1742 kg
+inserted flange_J2s.SLDPRT, mass 0.2032 kg
+structure mass (unsuppressed parts) 0.6929 kg -> weight 6.797 N
+fixture faces 1 (3770 mm2), seat faces 1 (4398 mm2), harness faces 0 (0 mm2)
+fixture err 0
+gravity err 0 / end 0
+seat load (rigid): end-edit err 0; read back F (0.0000, -93.6956, 0.0000) M (3.4755, 0.0000, -53.8259) at (0.00, 120.00, -29.00) unit 0, conn req 0
+mesh err 0, nodes 122399, elements 77142, 2 s
+solve err 0, 16 s
+max URES 0.06171 mm (node 39998); max von Mises 56.702 MPa (node 36250)
+GetNodes: 489596 values for 122399 nodes (stride 4); first: 1, 2.44929E-18, 0.045, -0.02, 2, -0.00245777, 0.045, -0.0198484
+  node 1: table (0.000, 45.000, -20.000) vs GetNodeLocation (0.000, 45.000, -20.000) mm
+  node 61199: table (46.477, 49.946, -24.052) vs GetNodeLocation (46.477, 49.946, -24.052) mm
+  node 122399: table (24.969, 118.754, -41.000) vs GetNodeLocation (24.969, 118.754, -41.000) mm
+reaction array length 1101591 (first 10: 1, 0, 0, 0, 1E-33, 0, 0, 0, 1E-33, 2)
+reaction nodes with force: 2595
+  turntable: 24896 surface nodes, max vM 43.907 MPa
+  flange: 6132 surface nodes, max vM 32.893 MPa
+  flange2s: 7156 surface nodes, max vM 56.702 MPa
+done 20/11/2026 10:47:38 AM

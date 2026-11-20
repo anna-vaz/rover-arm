@@ -1,6 +1,55 @@
 {
+  "L1": {
+    "structure": [
+      [
+        "turntable",
+        0.3155
+      ]
+    ],
+    "suppressed": [
+      "J2_module"
+    ],
+    "seat_load": {
+      "point_mm": [
+        0.0,
+        120.0,
+        -29.0
+      ],
+      "F_N": [
+        0.0,
+        -93.6956,
+        0.0
+      ],
+      "M_Nm": [
+        3.4755,
+        0.0,
+        -53.8259
+      ]
+    },
+    "harness_load": null,
+    "fixture_ref_mm": [
+      0.0,
+      39.0,
+      0.0
+    ],
+    "expected_reaction_F_N": [
+      -0.0,
+      96.7909,
+      -0.0
+    ],
+    "expected_reaction_M_Nm": [
+      -0.6882,
+      -0.0,
+      53.8259
+    ],
+    "structure_weight_N": 3.0953
+  },
   "L2": {
     "structure": [
+      [
+        "mount_J3",
+        0.4135
+      ],
       [
         "lug_J2",
         0.4278
@@ -8,10 +57,6 @@
       [
         "upper_tube",
         0.2999
-      ],
-      [
-        "mount_J3",
-        0.4135
       ]
     ],
     "suppressed": [
@@ -67,16 +112,16 @@
   "L3": {
     "structure": [
       [
-        "mount_J4",
-        0.1339
-      ],
-      [
         "fore_tube",
         0.1968
       ],
       [
         "lug_J3",
         0.2428
+      ],
+      [
+        "mount_J4",
+        0.1339
       ]
     ],
     "suppressed": [

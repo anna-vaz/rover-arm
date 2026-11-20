@@ -5,6 +5,7 @@
 //             extruded Z -41..-35
 //   Gussets : two 5 mm triangular ribs at X +-30 (X 27.5..32.5 and -32.5..-27.5),
 //             corners (Y55,Z-35), (Y78,Z-35), (Y55,Z-10): tie the cheek to the disc
+// REV C (step 6d): base tab under the full cheek root, +Z segment trimmed, centre hole, gussets moved out (env TT_*; TT_REVB=1 rebuilds rev B).
 using System;
 using System.IO;
 using System.Collections.Generic;
@@ -59,8 +60,53 @@ public static class PartTurntable
         return new[] { mp.Volume, c[0], c[1], c[2] };
     }
 
+    static double Env(string k, double d) { var v = System.Environment.GetEnvironmentVariable(k);
+        return string.IsNullOrEmpty(v) ? d : double.Parse(v, System.Globalization.CultureInfo.InvariantCulture); }
+
+    // rectangle X x0..x1, Z z0..z1 on the Top Plane, extruded/cut through the disc (Y 45..55).
+    // The Top-plane sketch y axis is +-Z: both signs are tried; `ok` tests the centroid of the
+    // material added (cut=false) or removed (cut=true) [mm].
+    static void TopRect(double x0, double x1, double z0, double z1, bool cut, string name, Func<double[], bool> ok)
+    {
+        const double mm = 1e-3;
+        foreach (double sz in new[] { -1.0, 1.0 })
+            foreach (bool flipStart in new[] { false, true })
+                foreach (bool dir in new[] { false, true })
+                {
+                    double[] a = Mp();
+                    ext.SelectByID2("Top Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
+                    sk.InsertSketch(true);
+                    sk.CreateCornerRectangle(x0 * mm, sz * z0 * mm, 0, x1 * mm, sz * z1 * mm, 0);
+                    var skf = CloseSketch();
+                    doc.ClearSelection2(true); skf.Select2(false, 0);
+                    Feature f = cut
+                        ? fm.FeatureCut4(true, false, dir, 0, 0, 10 * mm, 0, false, false, false, false, 0, 0,
+                                         false, false, false, false, false, true, true, true, true, false, 3, 45 * mm, flipStart, false)
+                        : fm.FeatureExtrusion2(true, false, dir, 0, 0, 10 * mm, 0, false, false, false, false,
+                                               0, 0, false, false, false, false, true, true, true, 3, 45 * mm, flipStart);
+                    if (f != null)
+                    {
+                        double[] b = Mp(); double dv = b[0] - a[0];
+                        double[] c = { dv * 1e9, (b[1] * b[0] - a[1] * a[0]) / dv * 1e3, (b[2] * b[0] - a[2] * a[0]) / dv * 1e3,
+                                       (b[3] * b[0] - a[3] * a[0]) / dv * 1e3 };
+                        Console.WriteLine(string.Format("   {0} try: dV {1:F0} mm3 centroid ({2:F2}, {3:F2}, {4:F2})", name, c[0], c[1], c[2], c[3]));
+                        if (Math.Abs(dv) > 1e-12 && (cut ? dv < 0 : dv > 0) && Math.Abs(c[2] - 50) < 0.01 && ok(c)) { f.Name = name; return; }
+                        doc.EditUndo2(1);
+                    }
+                    doc.ClearSelection2(true); skf.Select2(false, 0); doc.EditDelete();
+                }
+        throw new Exception("TopRect failed: " + name);
+    }
+
     public static void Run(string outDir)
     {
+        // rev C parameters (step 6d): disc trimmed at Z = +ZT (dead weight; frees lug_J2 at J2 < -32 deg),
+        // centre hole D HOLE (inside the J1 clamp ring), base tab X -50..50, Z -41..TABZ under the
+        // whole cheek root, gussets at X = +-GX, GH high on the cheek, reaching Z = GZE on the base
+        double ZT = Env("TT_ZT", 25), HOLE = Env("TT_HOLE", 36), TABZ = Env("TT_TABZ", -15);
+        double GX = Env("TT_GX", 42), GH = Env("TT_GH", 85), GZE = Env("TT_GZE", -5);
+        bool REVB = Env("TT_REVB", 0) > 0;
+        Console.WriteLine(REVB ? "turntable rev B geometry" : string.Format("turntable rev C: trim Z>{0}, hole D{1}, tab to Z {2}, gussets X+-{3} H{4} to Z {5}", ZT, HOLE, TABZ, GX, GH, GZE));
         var sw = (SldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
         sw.Visible = true;
         doc = (ModelDoc2)sw.NewDocument(sw.GetUserPreferenceStringValue(8), 0, 0, 0);
@@ -74,6 +120,30 @@ public static class PartTurntable
         sk.InsertSketch(true);
         sk.CreateCircleByRadius(0, 0, 0, 50 * mm);
         Extrude(CloseSketch(), 10 * mm, 45 * mm, "Disc", v => Math.Abs(v[2] - 0.050) < 1e-6);
+        if (!REVB)
+        {
+            TopRect(-50, 50, -41, TABZ, false, "BaseTab", q => q[3] < TABZ && Math.Abs(q[1]) < 0.01);
+            TopRect(-50, 50, ZT, 50, true, "TrimPlusZ", q => q[3] > ZT && Math.Abs(q[1]) < 0.01);
+            ext.SelectByID2("Top Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
+            sk.InsertSketch(true);
+            sk.CreateCircleByRadius(0, 0, 0, HOLE / 2 * mm);
+            var hs = CloseSketch();
+            bool hok = false;
+            foreach (bool flipStart in new[] { false, true })
+                foreach (bool hdir in new[] { false, true })
+                {
+                    if (hok) break;
+                    double v0 = Mp()[0];
+                    doc.ClearSelection2(true); hs.Select2(false, 0);
+                    var f = fm.FeatureCut4(true, false, hdir, 0, 0, 10 * mm, 0, false, false, false, false, 0, 0,
+                                           false, false, false, false, false, true, true, true, true, false, 3, 45 * mm, flipStart, false);
+                    if (f == null) continue;
+                    double dv = (Mp()[0] - v0) * 1e9, hand = -Math.PI * HOLE * HOLE / 4 * 10;
+                    Console.WriteLine(string.Format("   CentreHole try: dV {0:F0} (hand {1:F0}) mm3", dv, hand));
+                    if (Math.Abs(dv - hand) < 1) { f.Name = "CentreHole"; hok = true; } else doc.EditUndo2(1);
+                }
+            if (!hok) throw new Exception("centre hole failed");
+        }
 
         // Cheek: its own centroid must be at z = -38 mm (Z -41..-35)
         double[] a = Mp();
@@ -92,17 +162,22 @@ public static class PartTurntable
         });
 
         // Gussets on the Right Plane (normal +X)
-        foreach (int s in new[] { +1, -1 })
+        double GX2 = Env("TT_GX2", 0), GH2 = Env("TT_GH2", 75);
+        var gsets = new List<double[]> { new double[] { +1, GX, GH }, new double[] { -1, GX, GH } };
+        if (GX2 > 0 && !REVB) { gsets.Add(new double[] { +1, GX2, GH2 }); gsets.Add(new double[] { -1, GX2, GH2 }); }
+        foreach (var gs in gsets)
         {
+            int s = (int)gs[0];
             double[] b = Mp();
             ext.SelectByID2("Right Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
             sk.InsertSketch(true);
             // try sketch-x = -Z first (SOLIDWORKS Right-plane convention); verified below
-            sk.CreateLine(35 * mm, 55 * mm, 0, 35 * mm, 78 * mm, 0);
-            sk.CreateLine(35 * mm, 78 * mm, 0, 10 * mm, 55 * mm, 0);
-            sk.CreateLine(10 * mm, 55 * mm, 0, 35 * mm, 55 * mm, 0);
-            double xt = s * 0.030;
-            Extrude(CloseSketch(), 5 * mm, 27.5 * mm, s > 0 ? "Gusset_px" : "Gusset_nx", v =>
+            double gh = REVB ? 78 : gs[2], gz = REVB ? -10 : GZE, gx = REVB ? 30 : gs[1];
+            sk.CreateLine(35 * mm, 55 * mm, 0, 35 * mm, gh * mm, 0);
+            sk.CreateLine(35 * mm, gh * mm, 0, -gz * mm, 55 * mm, 0);
+            sk.CreateLine(-gz * mm, 55 * mm, 0, 35 * mm, 55 * mm, 0);
+            double xt = s * gx * mm;
+            Extrude(CloseSketch(), 5 * mm, (gx - 2.5) * mm, (s > 0 ? "Gusset_px" : "Gusset_nx") + gx, v =>
             {
                 double vg = v[0] - b[0];
                 double xg = (v[1] * v[0] - b[1] * b[0]) / vg;

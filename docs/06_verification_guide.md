@@ -290,3 +290,54 @@ The neck was 50 mm wide in Y, but the socket is 78 mm wide. The tube's outer fib
   - every part still passes.
 
 **Cost:** +0.235 kg. The arm is now **8.92 kg**: inside the 9.0 kg maximum (R-10), but 0.92 kg over the 8 kg target, with only 77 g of headroom left. The next mass work should come from parts off the sag path, for example the turntable (L1), which carries neither sag nor J2 torque. Check its stiffness at the same time: the J2 stator side, which sits in L1, is not yet in the sag budget.
+
+### 6e: turntable (L1), lighten or stiffen? (`PartTurntable.cs` rev C, env `TT_*`; L1 case in `FeaLink.cs` / `step6c_fea.py`)
+
+**Model**
+- **Fixture:** a steel J1-output clamp ring under the disc, Ø80/Ø40, Y 39..45.
+- **Load:** a J2 stator ring on the cheek, Ø90/Ø50, Z −35..−29. It carries a rigid remote load: the J2 drive plus everything beyond it, F_y −93.7 N and M_z −53.8 N·m.
+- Both ring sizes are **ASSUMED**: they are guesses inside the drive envelopes, not catalogue dimensions.
+- **Reaction gate:** passes on every run (0.00 %).
+
+**Rev B result.** The turntable rotates the J2 axis by 0.26 mrad, which adds **0.26 mm at the TCP**. This term was missing from the 6c/6d sag budget. With it included, rev C of the arm reached **3.09 mm (FAIL)**.
+
+**Where it flexed (rev B, rotation about Z, mrad)**
+
+| Segment | Rotation |
+|---|---|
+| Clamp → disc rim under the cheek | 0.13 |
+| Disc → cheek root | 0.08 |
+| Window and upper cheek | 0.05 |
+| **Disc rim on the +Z side** | **0.000** (dead weight) |
+
+Also, the round disc supports only about |X| < 30 of the 100 mm wide cheek root.
+
+**Trials (L1 contribution at the TCP / turntable mass)**
+
+| Variant | TCP contribution | Turntable mass |
+|---|---|---|
+| rev B | 0.264 mm | 0.342 kg |
+| c1: disc trimmed at Z +25, centre hole Ø36, base tab under the full cheek root, gussets moved to X ±42 | 0.213 | 0.291 |
+| c2: gussets reaching Z +20, across the clamp | 0.194 | 0.301 |
+| **c3: + second gusset pair at X ±28 (chosen)** | **0.173 (0.177 at h 2.5)** | **0.316** |
+
+**Rev C result**
+- **Mass:** −26 g. Arm 8.897 kg.
+- **Stiffness:** turntable flex down 33 %.
+- **Strength:** peak 43.9 MPa at the cheek-window corner (sharp corner), FS 6.3.
+- **J2 range:** the turntable trim clears the J2 −32° clash. J2 is now clash-free down to −44°; at −45° lug_J2 touches the J1 drive envelope.
+- **Layout and checker:** clash check 0/548, checker 42/42.
+
+**Total TCP sag, including the turntable:** 0.847 (L2–L4) + 0.177 (L1) + 1.98 (gears) = **3.00 mm**. That is exactly at the R-11 limit, with no margin.
+
+**Verdict, "is lightening worth it?"**
+- Removing the dead +Z segment and the centre: yes, it's free.
+- Removing anything else: no. The turntable is now on the stiffness-critical path.
+- The design meets 3 mm only with zero margin, and that margin depends on two unverified items:
+  - the assumed drive flange sizes;
+  - the CSF stiffness curves. Gear wind-up is 1.98 mm, the largest term.
+
+**Ways to get real margin**
+1. **Agree with the team that R-11 applies after software gravity compensation.** The sag is static and repeatable, so a controller can remove most of it.
+2. **Use a thicker base** (+6 mm in the −Z half, about +80 g). The disc bending (0.10 mrad) is now the largest turntable term.
+3. **Use a stiffer J2 drive** (for example CSF-32): heavier, and it costs J2 margin elsewhere.

@@ -93,25 +93,31 @@ public static class FeaLink
         P("components: " + string.Join(", ", comps.Keys));
 
         // ---- suppress the envelopes (Simulation would use density, not the override)
-        string[] env = { "J3_module", "J4_module", "J5_module", "harness_upper", "harness_fore" };
+        string[] env = { "J2_module", "J3_module", "J4_module", "J5_module", "harness_upper", "harness_fore" };
         foreach (var n in env.Where(n => comps.ContainsKey(n)))
         {
             comps[n].SetSuppression2(0);
             P("  suppressed " + n + " -> state " + comps[n].GetSuppression2());
         }
         double mFlange = 0;
-        if (fix == "flange")
-        {   // steel clamp flange (cad/fea/flange_Jk.SLDPRT, built in place by FeaFlange.cs)
-            string fp = @"D:\Projects\rover-arm\cad\fea\flange_" + (link == "L2" ? "J2" : "J3") + ".SLDPRT";
-            int fe = 0, fw = 0;
-            sw.OpenDoc6(fp, 1, 1, "", ref fe, ref fw);
-            sw.ActivateDoc3(doc.GetTitle(), false, 0, ref fe);
-            var fc = (Component2)asm.AddComponent5(fp, 0, "", false, "", 0, 0, 0);
+        if (fix == "flange" || link == "L1")
+        {   // steel stand-ins (cad/fea/*.SLDPRT, built in place by FeaFlange.cs / FeaFlange2.cs)
+            var fl = link == "L1" ? new[] { new[] { "flange", "flange_J1" }, new[] { "flange2s", "flange_J2s" } }
+                                  : new[] { new[] { "flange", link == "L2" ? "flange_J2" : "flange_J3" } };
             var mu = (MathUtility)sw.GetMathUtility();
-            fc.Transform2 = (MathTransform)mu.CreateTransform(new double[] { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 });
-            comps["flange"] = fc;
-            mFlange = ((MassProperty)((ModelDoc2)fc.GetModelDoc2()).Extension.CreateMassProperty()).Mass;
-            P("inserted " + Path.GetFileName(fp) + ", mass " + mFlange.ToString("F4", IC) + " kg");
+            foreach (var kf in fl)
+            {
+                string fp = @"D:\Projects\rover-arm\cad\fea\" + kf[1] + ".SLDPRT";
+                int fe = 0, fw = 0;
+                sw.OpenDoc6(fp, 1, 1, "", ref fe, ref fw);
+                sw.ActivateDoc3(doc.GetTitle(), false, 0, ref fe);
+                var fc = (Component2)asm.AddComponent5(fp, 0, "", false, "", 0, 0, 0);
+                fc.Transform2 = (MathTransform)mu.CreateTransform(new double[] { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 });
+                comps[kf[0]] = fc;
+                double mf = ((MassProperty)((ModelDoc2)fc.GetModelDoc2()).Extension.CreateMassProperty()).Mass;
+                mFlange += mf;
+                P("inserted " + Path.GetFileName(fp) + ", mass " + mf.ToString("F4", IC) + " kg");
+            }
             File.WriteAllText(Path.Combine(feaDir, tag + "_extra.txt"), "flange_mass_kg " + mFlange.ToString("R", IC) + "\n");
         }
         double mStruct = ((MassProperty)doc.Extension.CreateMassProperty()).Mass;
@@ -119,7 +125,12 @@ public static class FeaLink
 
         // ---- geometry selections
         object[] fixF, seatF, harnF = null;
-        if (link == "L2")
+        if (link == "L1")
+        {
+            fixF = Plane("flange", 1, 0.039);                 // J1 output flange, bottom face
+            seatF = Plane("flange2s", 2, -0.029);             // J2 stator flange, face the drive bolts to
+        }
+        else if (link == "L2")
         {
             fixF = fix == "bore" ? Cyl("lug_J2", 0.025, 2, 0, 0.120) : fix == "flange" ? Plane("flange", 2, 0.029) : Plane("lug_J2", 2, 0.035);
             seatF = Plane("mount_J3", 2, 0.035);

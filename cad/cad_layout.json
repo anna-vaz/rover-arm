@@ -16,11 +16,11 @@
       "part": "turntable",
       "link": 1,
       "material": "6061-T6",
-      "mass_kg": 0.3134,
+      "mass_kg": 0.3587,
       "com_mm": [
         0.0,
-        68.7,
-        -12.3
+        68.3,
+        -22.3
       ],
       "note": "disc D100 on the J1 output + cheek plate carrying the J2 stator + 2 gussets (rev B)"
     },
@@ -239,11 +239,11 @@
       ]
     },
     "L1_shoulder": {
-      "mass_kg": 1.6534,
+      "mass_kg": 1.6987,
       "com_mm": [
         0.0,
-        110.3,
-        -2.3
+        109.1,
+        -4.7
       ]
     },
     "L2_upper_arm": {
@@ -295,6 +295,6 @@
       ]
     }
   },
-  "arm_total_kg": 8.7346,
+  "arm_total_kg": 8.7799,
   "z_upper_tube_mm": 80.0
 }

@@ -27,8 +27,8 @@ YIELD = 276.0                 # MPa, 6061-T6 (MatWeb, ledger [30])
 FS_REQ = 2.0
 X_TCP = 970.0                 # payload centre at home, mm (SW X)
 CASES = json.load(open(ROOT / "results" / "step6c_fea_cases.json"))
-FIX_PLANE = {"L2": (2, 35.0), "L3": (2, -35.0), "L4": (0, 720.0)}
-SEAT_X = {"L2": 390.0, "L3": 660.0, "L4": 790.0}
+FIX_PLANE = {"L1": (1, 39.0), "L2": (2, 35.0), "L3": (2, -35.0), "L4": (0, 720.0)}
+SEAT_X = {"L1": 0.0, "L2": 390.0, "L3": 660.0, "L4": 790.0}
 TUBE = {"L2": dict(D=70, t=2, y=120, z=80, x=250), "L3": dict(D=60, t=2, y=120, z=0, x=550)}
 
 
@@ -61,7 +61,7 @@ def reaction_check(link, R, m_extra=0.0):
 def on_fix_edge(link, x, y, z, fix):
     """True when the node lies on the fixture face plane (fix=face) / bore (fix=bore): the singular zone."""
     if fix == "flange":
-        return abs(abs(z) - 29.0) < 0.05
+        return abs(y - 39.0) < 0.05 if link == "L1" else abs(abs(z) - 29.0) < 0.05
     if fix == "face":
         ax, v = FIX_PLANE[link]
         return abs((x, y, z)[ax] - v) < 0.05
@@ -88,7 +88,7 @@ def peak_off_bc(V, link, fix, margin=3.0):
     """Max von Mises excluding nodes within `margin` mm of the fixture face/bore (singular zone)."""
     x, y, z = V["x_mm"], V["y_mm"], V["z_mm"]
     if fix == "flange":
-        d = np.where(V["part"] == "flange", 0.0, 99.0)      # arm parts only
+        d = np.where(np.char.startswith(V["part"].astype(str), "flange"), 0.0, 99.0)      # arm parts only
     elif fix == "face":
         ax, v = FIX_PLANE[link]
         d = np.abs(np.c_[x, y, z][:, ax] - v)
@@ -158,7 +158,7 @@ def main():
             print(tag, "incomplete:", ex)
             continue
         Fs, Ms, Fe, Me, eF, eM = reaction_check(link, R, flange_mass(tag))
-        hs = hotspots(V[V["part"] != "flange"], link, fix)
+        hs = hotspots(V[~np.char.startswith(V["part"].astype(str), "flange")], link, fix)
         pk, pk_part, pk_at = peak_off_bc(V, link, fix)
         sm = seat_motion(link, S)
         row = dict(link=link, fix=fix, h=float(h), reaction_F=Fs.round(3).tolist(), reaction_M=Ms.round(3).tolist(),
@@ -187,7 +187,7 @@ def main():
     json.dump(summary, open(ROOT / "results" / "step6c_fea_summary.json", "w"), indent=2)
 
     print("\nSensitivity")
-    for link in ("L2", "L3", "L4"):
+    for link in ("L1", "L2", "L3", "L4"):
         a, b, c = (summary.get(f"{link}_face_h4"), summary.get(f"{link}_face_h2.5"), summary.get(f"{link}_bore_h4"))
         if a and b:
             print(f"   {link} mesh 4 -> 2.5 mm: peak off-BC {a['vm_off_bc']:.2f} -> {b['vm_off_bc']:.2f} MPa "
@@ -210,6 +210,10 @@ def main():
         bt, Mj = beam_sag_cad()
         gear = {j: gear_twist(Mj[j], JOINT_GEAR[j]) * (X_TCP - xj) for j, xj in (("J2", 0.0), ("J3", 390.0), ("J5", 790.0))}
         s = sum(abs(r["tcp_sag_mm"]) for r in real)
+        l1 = best("L1", "flange")
+        if l1:
+            print(f"\n(+ L1 turntable, J1 clamp -> J2 stator ring: {abs(l1['tcp_sag_mm'])*1e3:.0f} um at the TCP -> "
+                  f"TOTAL incl. L1 {s + abs(l1['tcp_sag_mm']) + sum(gear.values()):.2f} mm)")
         print(f"\nREALISTIC JOINTS (clamp flanges on L2/L3, disc face on L4): structure sag {s*1e3:.0f} um "
               f"(beam model with CAD masses {bt:.0f} um); + gear wind-up "
               + ", ".join(f"{j} {v:.2f}" for j, v in gear.items()) + f" mm -> TOTAL {s + sum(gear.values()):.2f} mm "

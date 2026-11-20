@@ -32,7 +32,7 @@ def draw(ax, view, prim, col):
     k = prim[0]
     kw = dict(fc=col, ec="k", alpha=0.45, lw=0.7)
     if k in ("cylX", "cylY", "cylZ"):
-        _, (a0, a1), (c1, c2), R, Ri = prim
+        _, (a0, a1), (c1, c2), R, Ri = prim[:5]
         if k == "cylX":
             h = c1 if view == "front" else c2
             ax.add_patch(Rectangle((a0, h - R), a1 - a0, 2 * R, **kw))

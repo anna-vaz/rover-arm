@@ -26,10 +26,11 @@ def inside(prim, P, s=SHRINK):
     k = prim[0]
     x, y, z = P.T
     if k in ("cylX", "cylY", "cylZ"):
-        _, (a0, a1), (c1, c2), R, Ri = prim
+        _, (a0, a1), (c1, c2), R, Ri = prim[:5]
         ax, u, v = {"cylX": (x, y, z), "cylY": (y, x, z), "cylZ": (z, x, y)}[k]
         r = np.hypot(u - c1, v - c2)
-        return (ax > a0 + s) & (ax < a1 - s) & (r < R - s) & (r > (Ri + s if Ri else -1))
+        m = (ax > a0 + s) & (ax < a1 - s) & (r < R - s) & (r > (Ri + s if Ri else -1))
+        return m & (z < prim[5] - s) if len(prim) > 5 else m       # optional zmax (trimmed disc)
     if k == "box":
         _, (x0, x1), (y0, y1), (z0, z1) = prim
         return ((x > x0 + s) & (x < x1 - s) & (y > y0 + s) & (y < y1 - s) & (z > z0 + s) & (z < z1 - s))
@@ -51,9 +52,11 @@ def inside(prim, P, s=SHRINK):
 def bbox(prim):
     k = prim[0]
     if k in ("cylX", "cylY", "cylZ"):
-        _, (a0, a1), (c1, c2), R, _ = prim
+        _, (a0, a1), (c1, c2), R, _ = prim[:5]
         lo = {"cylX": (a0, c1 - R, c2 - R), "cylY": (c1 - R, a0, c2 - R), "cylZ": (c1 - R, c2 - R, a0)}[k]
-        hi = {"cylX": (a1, c1 + R, c2 + R), "cylY": (c1 + R, a1, c2 + R), "cylZ": (c1 + R, c2 + R, a1)}[k]
+        hi = list({"cylX": (a1, c1 + R, c2 + R), "cylY": (c1 + R, a1, c2 + R), "cylZ": (c1 + R, c2 + R, a1)}[k])
+        if len(prim) > 5:
+            hi[2] = min(hi[2], prim[5])
         return np.array(lo), np.array(hi)
     if k == "box":
         _, (x0, x1), (y0, y1), (z0, z1) = prim

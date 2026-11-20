@@ -34,8 +34,15 @@ KEEP = 0.6                         # lugs: 40 % of the plate area removed by lig
 PARTS = [
     ("J1_module", 0, 1.030, [("cylY", (0, 45), (0, 0), 44, 0), ("cylY", (0, 6), (0, 0), 60, 0)],
      "CSF-20 + crossed-roller bearing; NEMA17 + brake beside it on a 1:1 belt (envelope only)"),
-    ("turntable", 1, "Al", [("cylY", (45, 55), (0, 0), 50, 0),
-                            ("lug", (-41, -35), (0, D1), 50, None, None, "up")],
+    # rev C (step 6d): disc trimmed at Z +25, centre hole D36, base tab under the whole cheek root,
+    # 2 x 2 gussets (X +-42 to Y 85, X +-28 to Y 75) reaching Z +20 (staircase boxes)
+    ("turntable", 1, "Al", [("cylY", (45, 55), (0, 0), 50, 18, 25),
+                            ("box", (-50, 50), (45, 55), (-41, -15)),
+                            ("lug", (-41, -35), (0, D1), 50, None, None, "up"),
+                            ("box", (39.5, 44.5), (55, 65), (-35, 20)), ("box", (39.5, 44.5), (65, 85), (-35, -5)),
+                            ("box", (-44.5, -39.5), (55, 65), (-35, 20)), ("box", (-44.5, -39.5), (65, 85), (-35, -5)),
+                            ("box", (25.5, 30.5), (55, 65), (-35, 0)), ("box", (25.5, 30.5), (65, 75), (-35, -20)),
+                            ("box", (-30.5, -25.5), (55, 65), (-35, 0)), ("box", (-30.5, -25.5), (65, 75), (-35, -20))],
      "disc D100 on the J1 output + cheek plate carrying the J2 stator + 2 gussets (rev B)"),
     ("J2_module", 1, 1.340, [("cylZ", (-35, 35), (0, D1), 50, 0)],
      "CSF-25 + NEMA17 brake + 2:1 belt; stator on the cheek (-Z face), output on +Z face"),
@@ -96,10 +103,15 @@ def prim_volume_com(p):
     circles and the tangent band, approximated by circles + rectangle)."""
     k = p[0]
     if k in ("cylX", "cylY", "cylZ"):
-        _, (a0, a1), (c1, c2), R, Ri = p
+        _, (a0, a1), (c1, c2), R, Ri = p[:5]
         V = np.pi * (R**2 - Ri**2) * (a1 - a0)
         m = (a0 + a1) / 2
         com = {"cylX": (m, c1, c2), "cylY": (c1, m, c2), "cylZ": (c1, c2, m)}[k]
+        if len(p) > 5 and k == "cylY":                 # trimmed at z = zmax: numeric area/centroid
+            g = np.linspace(-R, R, 801); X, Z = np.meshgrid(g + c1, g + c2)
+            r = np.hypot(X - c1, Z - c2); inn = (r < R) & (r > Ri) & (Z < p[5])
+            frac = inn.mean() * (2 * R) ** 2 / (np.pi * (R**2 - Ri**2))
+            return V * frac, np.array([X[inn].mean(), m, Z[inn].mean()])
         return V, np.array(com, float)
     if k == "box":
         _, (x0, x1), (y0, y1), (z0, z1) = p
