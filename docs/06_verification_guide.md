@@ -341,3 +341,42 @@ Also, the round disc supports only about |X| < 30 of the 100 mm wide cheek root.
 1. **Agree with the team that R-11 applies after software gravity compensation.** The sag is static and repeatable, so a controller can remove most of it.
 2. **Use a thicker base** (+6 mm in the −Z half, about +80 g). The disc bending (0.10 mrad) is now the largest turntable term.
 3. **Use a stiffer J2 drive** (for example CSF-32): heavier, and it costs J2 margin elsewhere.
+
+### 6f: URDF + ROS 2 / Gazebo dynamics check (`step6f_urdf.py`, `ros2/rover_arm_gz`, `ros2/run_gazebo.sh`, `step6f_compare.py`)
+
+**What it checks.** This is a third, independent dynamics engine (Gazebo Harmonic / DART) running the arm built from the CAD mass properties.
+- The URDF is generated from `results/cad_link_params.json`. Each link frame sits on its joint axis and is world-aligned at home, so the URDF joint angle equals the DH angle and the CAD inertia tensors are used unchanged.
+- The arm (plus 2 kg payload) follows the pick → stow move under the standard ros2_control `joint_trajectory_controller` in effort mode, at 2 kHz.
+- The torque Gazebo applied is then compared with the Python RNEA evaluated on **the motion Gazebo actually made** (measured q, q̇, and q̈ = dq̇/dt). This makes the check independent of the controller gains and of tracking error.
+
+**Results** (`step6f_output.txt`, `figures/step6f_gazebo.png`)
+
+| Check | Result |
+|---|---|
+| URDF mass vs CAD | 10.8966 = 10.8966 kg |
+| Controller reference vs `motion_profiles` quintic | ≤ 0.03° |
+| Hand statics from the URDF (Σ m g x) vs RNEA at exact home | 53.8259 / 24.8490 / 4.8572 N·m, identical |
+| Gazebo hold vs RNEA at the held pose (J2/J3/J5) | 53.7526 / 24.7971 / 4.8319 vs 53.7525 / 24.7970 / 4.8319 N·m |
+
+The held pose sits 0.77° / 1.19° / 3.46° below home: a PD controller has no integral term, so it droops under gravity.
+
+**Whole move, Gazebo vs RNEA (N·m)**
+
+| Joint | Peak | Dynamic part | Max error | Max error / dynamic part |
+|---|---|---|---|---|
+| J1 | 0.45 | 0.46 | 0.005 | 1.1 % |
+| J2 | 53.87 | 0.43 | 0.009 | 2.0 % |
+| J3 | 24.86 | 0.39 | 0.005 | 1.4 % |
+| J4 | 0.82 | 0.05 | 0.0001 | 0.2 % |
+| J5 | 4.85 | 0.10 | 0.0008 | 0.9 % |
+| J6 | 0.002 | 0.002 | 0.0001 | 3.8 % |
+
+RMS errors are ≤ 0.0002 N·m. Compared with the total torque, the errors are below 0.02 %.
+
+**Points to know**
+- **Run 1 chattered** (±1600 N·m at 1 kHz). The PD gains were guesses that were too stiff for the light wrist (M₄₄ goes down to 0.003 kg·m²). The gains are now sized from M_jj(q) along the move, with k_d·dt/M_jj,min ≤ 0.1 at a 0.5 ms step.
+- **Skipped controller cycles.** 72 cycles were skipped (log gaps of 1 ms). Around each one, the logged effort is not the one Gazebo held, so ±2 ms around each gap (1.7 % of samples) is excluded. These points are counted in the output, not hidden.
+- **Agreement across three methods.** Python RNEA, SOLIDWORKS Motion (6b, ≤ 0.5 %) and Gazebo all give the same joint torques for the CAD arm.
+- **What is not modelled.** The URDF has no collision geometry and no gear or rotor dynamics. Visuals are the `cad_layout` primitives.
+
+To watch it: `wsl -d Ubuntu-24.04`, then `source ~/ros2_ws/install/setup.bash && ros2 launch rover_arm_gz sim.launch.py`, and in a second terminal run `ros2 run rover_arm_gz run_trajectory --ros-args -p use_sim_time:=true -p waypoints:=$(ros2 pkg prefix --share rover_arm_gz)/waypoints.json`.

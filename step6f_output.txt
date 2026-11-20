@@ -1,0 +1,18 @@
+Gazebo log: 33500 samples, t -0.200..16.587 s, dt 0.500 ms
+1. URDF mass 10.8966 kg vs CAD 10.8966 kg
+2. controller reference vs motion_profiles quintic: max 2.95e-02 deg
+   tracking error |q - q_ref| max per joint [deg]: 0.017 0.771 1.186 1.561 3.468 0.036
+3. hold at home (t < 0.45 s), N m:
+   J2: Gazebo  53.7526   Python RNEA  53.7525   hand statics from the URDF  53.8259
+   J3: Gazebo  24.7971   Python RNEA  24.7970   hand statics from the URDF  24.8490
+   J5: Gazebo   4.8319   Python RNEA   4.8319   hand statics from the URDF   4.8572
+   excluded around 72 skipped controller cycles: 563 of 33500 samples (1.68%)
+4. whole run: applied torque (Gazebo) vs RNEA of the measured motion
+joint   peak |tau|   dynamic part   max |err|   rms err   err / dynamic part
+J1        0.4503         0.4552     0.00493   0.00012      1.08%
+J2       53.8683         0.4339     0.00870   0.00018      2.01%
+J3       24.8578         0.3937     0.00540   0.00010      1.37%
+J4        0.8181         0.0538     0.00009   0.00000      0.16%
+J5        4.8451         0.0972     0.00082   0.00002      0.85%
+J6        0.0023         0.0023     0.00009   0.00000      3.75%
+wrote figures/step6f_gazebo.png

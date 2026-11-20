@@ -27,3 +27,6 @@ results/fea/*.bmp
 results/fea/*.png
 results/fea/**/*.csv
 results/fea/**/*.bmp
+
+# Gazebo run logs (regenerate with ros2/run_gazebo.sh)
+results/gazebo/
