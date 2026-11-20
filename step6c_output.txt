@@ -1,55 +1,45 @@
 Step 6c -- link FEA (static carry at full reach, 1 g, 2 kg payload)
 
 == L2_bore_h4
-   reaction F (-0.000, 78.245, 0.000) N  expected Fy 78.245  err 0.00%; Mz about fixture ref 53.369 N m expected 53.369  err 0.00%  PASS
-   max vM 21.22 MPa; hot spots:
-        21.22 MPa  lug_J2      at [95.0, 120.0, 43.0]
-        17.27 MPa  upper_tube  at [92.0, 140.7, 54.3]
-        16.93 MPa  upper_tube  at [92.0, 99.3, 54.3]
-        16.49 MPa  lug_J2      at [95.0, 131.4, 46.9]
-   peak away from the fixture (>3 mm): 21.22 MPa in lug_J2 at [95.0, 120.0, 43.0] -> FS on yield 13.0 (need >= 2.0)
-   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 5.37 MPa (648 surface nodes)  ratio 1.084
-   distal seat: uy -348.0 um, rotation -1.4020 mrad -> TCP sag from this link -1161.2 um
-== L2_face_h2.5
-   reaction F (0.000, 78.245, -0.000) N  expected Fy 78.245  err 0.00%; Mz about fixture ref 53.369 N m expected 53.369  err 0.00%  PASS
-   max vM 17.27 MPa; hot spots:
-        17.27 MPa  lug_J2      at [93.8, 95.0, 50.1]
-        16.00 MPa  lug_J2      at [95.0, 145.0, 50.1]
-        15.27 MPa  lug_J2      at [66.2, 145.0, 50.1]
-        13.91 MPa  lug_J2      at [66.2, 95.0, 50.1]
-   peak away from the fixture (>3 mm): 17.27 MPa in lug_J2 at [93.8, 95.0, 50.1] -> FS on yield 16.0 (need >= 2.0)
-   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 5.37 MPa (1566 surface nodes)  ratio 1.085
-   distal seat: uy -207.5 um, rotation -0.9798 mrad -> TCP sag from this link -775.8 um
+   reaction F (-0.000, 80.550, -0.000) N  expected Fy 80.550  err 0.00%; Mz about fixture ref 53.826 N m expected 53.826  err 0.00%  PASS
+   max vM 21.38 MPa; hot spots:
+        21.38 MPa  mount_J3    at [335.1, 156.0, 65.5]
+        18.20 MPa  mount_J3    at [335.1, 84.0, 65.5]
+        13.41 MPa  upper_tube  at [111.0, 151.3, 64.3]
+        13.18 MPa  lug_J2      at [11.7, 150.0, 41.8]
+   peak away from the fixture (>3 mm): 21.38 MPa in mount_J3 at [335.1, 156.0, 65.5] -> FS on yield 12.9 (need >= 2.0)
+   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 4.97 MPa (648 surface nodes)  ratio 1.002
+   distal seat: uy -218.6 um, rotation -0.8681 mrad -> TCP sag from this link -722.1 um
 == L2_face_h4
-   reaction F (0.000, 78.245, -0.000) N  expected Fy 78.245  err 0.00%; Mz about fixture ref 53.369 N m expected 53.369  err 0.00%  PASS
-   max vM 14.82 MPa; hot spots:
-        14.82 MPa  lug_J2      at [95.0, 95.0, 48.6]
-        14.67 MPa  lug_J2      at [95.0, 145.0, 48.6]
-        13.34 MPa  lug_J2      at [65.0, 95.0, 50.1]
-        12.58 MPa  lug_J2      at [65.0, 145.0, 48.6]
-   peak away from the fixture (>3 mm): 14.82 MPa in lug_J2 at [95.0, 95.0, 48.6] -> FS on yield 18.6 (need >= 2.0)
-   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 5.38 MPa (648 surface nodes)  ratio 1.086
-   distal seat: uy -206.5 um, rotation -0.9751 mrad -> TCP sag from this link -772.1 um
+   reaction F (-0.000, 80.550, 0.000) N  expected Fy 80.550  err 0.00%; Mz about fixture ref 53.826 N m expected 53.826  err 0.00%  PASS
+   max vM 27.41 MPa; hot spots:
+        27.41 MPa  lug_J2      at [64.9, 84.0, 65.5]
+        24.09 MPa  lug_J2      at [64.9, 156.0, 65.5]
+        19.48 MPa  mount_J3    at [335.1, 156.0, 65.5]
+        16.52 MPa  mount_J3    at [335.1, 84.0, 65.5]
+   peak away from the fixture (>3 mm): 27.41 MPa in lug_J2 at [64.9, 84.0, 65.5] -> FS on yield 10.1 (need >= 2.0)
+   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 5.02 MPa (648 surface nodes)  ratio 1.013
+   distal seat: uy -120.3 um, rotation -0.5743 mrad -> TCP sag from this link -453.4 um
 == L2_flange_h2.5
-   reaction F (-0.000, 80.236, -0.000) N  expected Fy 80.239  err 0.00%; Mz about fixture ref 53.368 N m expected 53.369  err 0.00%  PASS
-   max vM 22.04 MPa; hot spots:
-        22.04 MPa  lug_J2      at [95.0, 117.6, 45.1]
-        17.90 MPa  upper_tube  at [96.2, 94.2, 56.4]
-        17.52 MPa  upper_tube  at [96.2, 148.2, 59.3]
-        17.21 MPa  upper_tube  at [92.5, 138.6, 52.7]
-   peak away from the fixture (>3 mm): 22.04 MPa in lug_J2 at [95.0, 117.6, 45.1] -> FS on yield 12.5 (need >= 2.0)
-   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 5.35 MPa (1566 surface nodes)  ratio 1.080
-   distal seat: uy -329.1 um, rotation -1.3570 mrad -> TCP sag from this link -1116.1 um
+   reaction F (-0.000, 82.545, -0.000) N  expected Fy 82.544  err 0.00%; Mz about fixture ref 53.826 N m expected 53.826  err 0.00%  PASS
+   max vM 17.08 MPa; hot spots:
+        14.16 MPa  upper_tube  at [111.2, 151.5, 64.7]
+        14.09 MPa  upper_tube  at [111.2, 88.0, 65.9]
+        11.24 MPa  upper_tube  at [111.2, 154.9, 76.8]
+        10.78 MPa  upper_tube  at [111.2, 85.1, 78.1]
+   peak away from the fixture (>3 mm): 14.16 MPa in upper_tube at [111.2, 151.5, 64.7] -> FS on yield 19.5 (need >= 2.0)
+   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 4.95 MPa (1566 surface nodes)  ratio 1.000
+   distal seat: uy -192.5 um, rotation -0.7977 mrad -> TCP sag from this link -655.2 um
 == L2_flange_h4
-   reaction F (-0.000, 80.239, 0.000) N  expected Fy 80.239  err 0.00%; Mz about fixture ref 53.369 N m expected 53.369  err 0.00%  PASS
-   max vM 21.08 MPa; hot spots:
-        21.08 MPa  lug_J2      at [95.0, 120.0, 43.0]
-        17.19 MPa  upper_tube  at [92.0, 140.7, 54.3]
-        16.86 MPa  upper_tube  at [92.0, 99.3, 54.3]
-        16.41 MPa  lug_J2      at [95.0, 131.4, 46.9]
-   peak away from the fixture (>3 mm): 21.08 MPa in lug_J2 at [95.0, 120.0, 43.0] -> FS on yield 13.1 (need >= 2.0)
-   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 5.37 MPa (648 surface nodes)  ratio 1.084
-   distal seat: uy -327.2 um, rotation -1.3499 mrad -> TCP sag from this link -1110.2 um
+   reaction F (-0.000, 82.544, -0.000) N  expected Fy 82.544  err 0.00%; Mz about fixture ref 53.826 N m expected 53.826  err 0.00%  PASS
+   max vM 21.19 MPa; hot spots:
+        21.19 MPa  mount_J3    at [335.1, 156.0, 65.5]
+        18.03 MPa  mount_J3    at [335.1, 84.0, 65.5]
+        13.12 MPa  lug_J2      at [64.9, 84.0, 65.5]
+        13.00 MPa  upper_tube  at [111.0, 151.3, 64.3]
+   peak away from the fixture (>3 mm): 21.19 MPa in mount_J3 at [335.1, 156.0, 65.5] -> FS on yield 13.0 (need >= 2.0)
+   tube at x = 250 mm: hand sigma 4.91 + tau 0.39 -> vM 4.96 MPa (M 34.66, T 5.56 N m); FEA max 4.97 MPa (648 surface nodes)  ratio 1.002
+   distal seat: uy -191.6 um, rotation -0.7944 mrad -> TCP sag from this link -652.4 um
 == L3_bore_h4
    reaction F (-0.000, 56.602, -0.000) N  expected Fy 56.602  err 0.00%; Mz about fixture ref 24.849 N m expected 24.849  err 0.00%  PASS
    max vM 11.93 MPa; hot spots:
@@ -129,21 +119,20 @@ Step 6c -- link FEA (static carry at full reach, 1 g, 2 kg payload)
    distal seat: uy -1.7 um, rotation -0.0276 mrad -> TCP sag from this link -6.7 um
 
 Sensitivity
-   L2 mesh 4 -> 2.5 mm: peak off-BC 14.82 -> 17.27 MPa (+16.5%), TCP sag -772.1 -> -775.8 um
-   L2 fixture face -> bore only: peak off-BC 14.82 -> 21.22 MPa, TCP sag -772.1 -> -1161.2 um
+   L2 fixture face -> bore only: peak off-BC 27.41 -> 21.38 MPa, TCP sag -453.4 -> -722.1 um
    L3 mesh 4 -> 2.5 mm: peak off-BC 7.62 -> 8.75 MPa (+14.8%), TCP sag -122.3 -> -123.6 um
    L3 fixture face -> bore only: peak off-BC 7.62 -> 11.93 MPa, TCP sag -122.3 -> -196.7 um
    L4 mesh 4 -> 2.5 mm: peak off-BC 7.68 -> 11.05 MPa (+43.9%), TCP sag -6.7 -> -7.1 um
    L4 fixture face -> bore only: peak off-BC 7.68 -> 10.00 MPa, TCP sag -6.7 -> -56.9 um
-   L2 fixture whole face -> clamp flange: peak 14.82 -> 21.08 MPa, TCP sag -772.1 -> -1110.2 um
-   L2 clamp flange mesh 4 -> 2.5 mm: peak 21.08 -> 22.04 MPa (+4.5%), TCP sag -1110.2 -> -1116.1 um
+   L2 fixture whole face -> clamp flange: peak 27.41 -> 21.19 MPa, TCP sag -453.4 -> -652.4 um
+   L2 clamp flange mesh 4 -> 2.5 mm: peak 21.19 -> 14.16 MPa (-33.2%), TCP sag -652.4 -> -655.2 um
    L3 fixture whole face -> clamp flange: peak 7.62 -> 10.82 MPa, TCP sag -122.3 -> -183.5 um
    L3 clamp flange mesh 4 -> 2.5 mm: peak 10.82 -> 11.01 MPa (+1.8%), TCP sag -183.5 -> -184.6 um
 
-REALISTIC JOINTS (clamp flanges on L2/L3, disc face on L4): structure sag 1308 um (beam model with CAD masses 940 um); + gear wind-up J2 1.19, J3 0.67, J5 0.11 mm -> TOTAL 3.28 mm vs 3 mm (FAIL)
+REALISTIC JOINTS (clamp flanges on L2/L3, disc face on L4): structure sag 847 um (beam model with CAD masses 943 um); + gear wind-up J2 1.20, J3 0.67, J5 0.11 mm -> TOTAL 2.82 mm vs 3 mm (PASS)
 
-TCP sag from the structure of L2 + L3 + L4 (FEA): 906 um with the bolted face, 1415 um fixed at the bore only
-   independent: step-5 beam model (joint-to-joint tubes, modules counted as tube) with the CAD masses: 940 um  -> FEA / beam 0.96
-   gear wind-up at the CAD torques (J2 53.4, J3 24.8, J5 4.9 N m): J2 1.19 mm, J3 0.67 mm, J5 0.11 mm
-   bracket: whole face fixed 2.87 mm; bore only (no clamping) 3.38 mm
-   TOTAL TCP sag (bore-only bracket) 3.38 mm vs R-11 limit 3 mm (FAIL, margin -0.38 mm); step 5 predicted 2.77 mm
+TCP sag from the structure of L2 + L3 + L4 (FEA): 584 um with the bolted face, 976 um fixed at the bore only
+   independent: step-5 beam model (joint-to-joint tubes, modules counted as tube) with the CAD masses: 943 um  -> FEA / beam 0.62
+   gear wind-up at the CAD torques (J2 53.8, J3 24.8, J5 4.9 N m): J2 1.20 mm, J3 0.67 mm, J5 0.11 mm
+   bracket: whole face fixed 2.56 mm; bore only (no clamping) 2.95 mm
+   TOTAL TCP sag (bore-only bracket) 2.95 mm vs R-11 limit 3 mm (PASS, margin 0.05 mm); step 5 predicted 2.77 mm

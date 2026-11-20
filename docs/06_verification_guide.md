@@ -224,3 +224,69 @@ The 4–8 % gap is the tube's own weight and the shear stress, which the hand fo
 | Mesh 4 → 2.5 mm | +2 to +5 % with the clamp flanges (+15 to +44 % on corners touching a fixed face) | changes by < 1 % |
 
 ![Link FEA](../figures/step6c_fea.png)
+
+### 6d: design iteration, rev C of lug_J2 and mount_J3 (stiffness fix)
+
+**Where the upper arm flexed.** `step6c_compliance.py` fits a rigid rotation to groups of FEA surface nodes along L2 and reports the rotation about Z (the one that causes sag) station by station. Rev B, realistic clamp:
+
+| Segment | Rotation added (mrad) | Lever to the TCP |
+|---|---|---|
+| lug_J2 plate (clamp → under the neck) | 0.14 | ~890 mm |
+| lug_J2 neck | 0.36 | ~890 mm |
+| lug_J2 socket | 0.14 | ~890 mm |
+| upper tube | 0.51 | ~770 mm |
+| mount_J3 (socket, neck, plate) | 0.20 | ~640 mm |
+| **Total at the J3 seat** | **1.35** | |
+
+So lug_J2 alone caused about 0.57 mm of the 1.11 mm L2 sag.
+
+The neck was 50 mm wide in Y, but the socket is 78 mm wide. The tube's outer fibres (the ones carrying the bending) therefore had to pass their load around the 4 mm socket wall before reaching the neck.
+
+**Changes (rev C, both parts; the scripts are parametric, `RC_*` env vars):**
+1. **Neck** widened to the socket's full width, Y 84..156 (was 95..145).
+2. **Two 6 mm gussets** on the neck sides, 55 mm long onto the plate, sloping from 66 mm high at the socket down to the plate. They take the outer fibres' load straight down into the clamped zone.
+3. **Socket and neck** 15 mm longer along the tube: 40 mm of tube engagement instead of 25.
+4. **Plate window filled.**
+5. **Ø20 cable hole** built into the part script (it was a retrofit before).
+
+**Trials (L2 FEA with the realistic clamp, h 4 mm, total TCP sag):**
+
+| Variant | Total TCP sag | Arm mass |
+|---|---|---|
+| rev B | 3.28 mm | 8.688 kg |
+| + wide neck, 30 mm gussets, window filled | 3.08 mm | 8.788 kg |
+| gussets 55 mm | 3.01 mm | 8.808 kg |
+| **+ socket 15 mm longer (chosen)** | **2.82 mm** | **8.923 kg** |
+
+**Checks on rev C**
+- **Part volumes** match the hand sums. For example, lug_J2 +19,100 mm³ = window 4,671 + gussets 2 × 2,177 + neck widening 10,075, for the first trial.
+- Both parts are single bodies. No interference in the assembly.
+- **Model checker:** 42/42 after the layout update. L2 is 2.441 kg against the layout's 2.361 (+3.4 %).
+- **Layout clash check:** 0 of 548 task poses, 0 same-link overlaps.
+- **Joint range:** unchanged from rev B. J3 folds to +168 / −156°.
+  - **Pre-existing finding, present in rev B too:** lug_J2 hits the turntable at **J2 = −32°**, while the spec allows −45°. The task poses never go below that, but the limit in `spec.py` or the turntable disc needs changing (question for the team / next iteration).
+- **FEA, all runs:** reaction gate exact. Tube stress = beam theory (ratio 1.00).
+
+| Fixture | Peak stress | FS on yield |
+|---|---|---|
+| Clamp flange, h 2.5 mm (realistic) | 14.2 MPa | 19 |
+| Whole face fixed | 27.4 MPa | 10 |
+
+  The peak sits at the gusset-to-socket corner, where an R3 fillet is needed.
+- **Mesh 4 → 2.5 mm:** TCP sag changes by 0.4 %.
+- **TCP sag:**
+  - realistic clamp: **2.82 mm, PASS** (margin 0.18 mm);
+  - whole face fixed: 2.56 mm;
+  - bore only, the softest case: 2.95 mm, which also passes now.
+- **Where L2 rotates now (rev C, h 2.5):**
+  - lug_J2 plate + neck + socket: 0.15 mrad (was 0.64);
+  - socket-to-tube transition: 0.16;
+  - tube: 0.43;
+  - mount_J3: 0.07 (was 0.20).
+  - Seat total **0.80 mrad (was 1.35)**.
+- **Torques with the rev C masses (6a rerun):**
+  - J2 static 53.83 N·m (+0.46);
+  - J2 margins 1.24 continuous / **1.16 peak**;
+  - every part still passes.
+
+**Cost:** +0.235 kg. The arm is now **8.92 kg**: inside the 9.0 kg maximum (R-10), but 0.92 kg over the 8 kg target, with only 77 g of headroom left. The next mass work should come from parts off the sag path, for example the turntable (L1), which carries neither sag nor J2 torque. Check its stiffness at the same time: the J2 stator side, which sits in L1, is not yet in the sag budget.

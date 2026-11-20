@@ -33,7 +33,7 @@ def inside(prim, P, s=SHRINK):
     if k == "box":
         _, (x0, x1), (y0, y1), (z0, z1) = prim
         return ((x > x0 + s) & (x < x1 - s) & (y > y0 + s) & (y < y1 - s) & (z > z0 + s) & (z < z1 - s))
-    _, (z0, z1), (cx, cy), R, bx, Rb, mode = prim
+    _, (z0, z1), (cx, cy), R, bx, Rb, mode = prim[:7]
     inz = (z > z0 + s) & (z < z1 - s)
     if mode == "up":
         a = (np.abs(x - cx) < R - s) & (y > 55 + s) & (y <= cy)
@@ -58,7 +58,7 @@ def bbox(prim):
     if k == "box":
         _, (x0, x1), (y0, y1), (z0, z1) = prim
         return np.array([x0, y0, z0]), np.array([x1, y1, z1])
-    _, (z0, z1), (cx, cy), R, bx, Rb, mode = prim
+    _, (z0, z1), (cx, cy), R, bx, Rb, mode = prim[:7]
     if mode == "up":
         return np.array([cx - R, 55, z0]), np.array([cx + R, cy + R, z1])
     return (np.array([min(cx - R, bx - Rb), cy - max(R, Rb), z0]),

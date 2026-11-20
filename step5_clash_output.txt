@@ -1,4 +1,4 @@
-sample points: 53576 in 19 parts
+sample points: 54654 in 19 parts
 control 'elbow folded 175 deg': 6 clashing part pairs, e.g. J2_module x wrist_yoke, J2_module x J5_module, J2_module x J6_bracket
 control 'wrist folded 170 deg': 21 clashing part pairs, e.g. fore_tube x gripper, fore_tube x payload_2kg, harness_fore x gripper
 control 'shoulder down -100 deg (tube into the base)': 8 clashing part pairs, e.g. J1_module x lug_J2, J1_module x upper_tube, turntable x lug_J2

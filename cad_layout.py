@@ -39,15 +39,23 @@ PARTS = [
      "disc D100 on the J1 output + cheek plate carrying the J2 stator + 2 gussets (rev B)"),
     ("J2_module", 1, 1.340, [("cylZ", (-35, 35), (0, D1), 50, 0)],
      "CSF-25 + NEMA17 brake + 2:1 belt; stator on the cheek (-Z face), output on +Z face"),
-    ("lug_J2", 2, "Al", [("lug", (35, 41), (0, D1), 50, 80, 39, "x"),
-                         ("cylX", (65, 95), (D1, Z_UP), 39, 35),
-                         ("box", (65, 95), (95, 145), (41, 45))],
+    # rev C (step 6c stiffness fix): no plate window (keep 0.86 = bore only), socket + neck X 65..110,
+    # neck Y 84..156 = full socket width, two 6 mm gussets 55 mm onto the plate (staircase boxes here)
+    ("lug_J2", 2, "Al", [("lug", (35, 41), (0, D1), 50, 80, 39, "x", 0.86),
+                         ("cylX", (65, 110), (D1, Z_UP), 39, 35),
+                         ("box", (65, 110), (84, 102), (41, 50)), ("box", (65, 110), (138, 156), (41, 50)),
+                         ("box", (65, 110), (102, 138), (41, 45)),
+                         ("box", (10, 40), (84, 90), (41, 52)), ("box", (40, 65), (84, 90), (41, 66)),
+                         ("box", (10, 40), (150, 156), (41, 52)), ("box", (40, 65), (150, 156), (41, 66))],
      "bolted to the J2 output face; socket for the upper tube"),
     ("upper_tube", 2, "Al", [("cylX", (70, 330), (D1, Z_UP), 35, 33)], "6061-T6 tube 70 x 2"),
     ("harness_upper", 2, 0.150, [("cylX", (70, 330), (D1, Z_UP), 7.5, 0)], "cable bundle inside the tube"),
-    ("mount_J3", 2, "Al", [("lug", (35, 41), (A2, D1), 50, 320, 39, "x"),
-                           ("cylX", (305, 335), (D1, Z_UP), 39, 35),
-                           ("box", (305, 335), (95, 145), (41, 45))],
+    ("mount_J3", 2, "Al", [("lug", (35, 41), (A2, D1), 50, 320, 39, "x", 0.85),
+                           ("cylX", (290, 335), (D1, Z_UP), 39, 35),
+                           ("box", (290, 335), (84, 102), (41, 50)), ("box", (290, 335), (138, 156), (41, 50)),
+                         ("box", (290, 335), (102, 138), (41, 45)),
+                           ("box", (360, 390), (84, 90), (41, 52)), ("box", (335, 360), (84, 90), (41, 66)),
+                           ("box", (360, 390), (150, 156), (41, 52)), ("box", (335, 360), (150, 156), (41, 66))],
      "upper-tube socket; carries the J3 stator on its -Z face"),
     ("J3_module", 2, 1.150, [("cylZ", (-35, 35), (A2, D1), 45, 0)],
      "CSF-20 + NEMA17 brake + 2:1 belt; stator +Z face, output -Z face (Z -35: clears the forearm tube)"),
@@ -97,7 +105,8 @@ def prim_volume_com(p):
         _, (x0, x1), (y0, y1), (z0, z1) = p
         return (x1 - x0) * (y1 - y0) * (z1 - z0), np.array([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])
     if k == "lug":
-        _, (z0, z1), (cx, cy), R, bx, Rb, mode = p
+        _, (z0, z1), (cx, cy), R, bx, Rb, mode = p[:7]
+        keep = p[7] if len(p) > 7 else KEEP
         t = z1 - z0
         zc = (z0 + z1) / 2
         if mode == "up":                   # cheek: rectangle from the disc down to the turntable
@@ -113,7 +122,7 @@ def prim_volume_com(p):
         A = A_c + A_b + A_t
         xm = (A_c * (cx - np.sign(bx - cx) * 4 * R / (3 * np.pi)) +
               A_b * (bx + np.sign(bx - cx) * 4 * Rb / (3 * np.pi)) + A_t * (cx + bx) / 2) / A
-        return KEEP * A * t, np.array([xm, cy, zc])
+        return keep * A * t, np.array([xm, cy, zc])
     raise ValueError(k)
 
 

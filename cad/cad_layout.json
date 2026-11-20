@@ -40,11 +40,11 @@
       "part": "lug_J2",
       "link": 2,
       "material": "6061-T6",
-      "mass_kg": 0.2221,
+      "mass_kg": 0.388,
       "com_mm": [
-        51.9,
+        57.3,
         120.0,
-        52.6
+        52.3
       ],
       "note": "bolted to the J2 output face; socket for the upper tube"
     },
@@ -76,11 +76,11 @@
       "part": "mount_J3",
       "link": 2,
       "material": "6061-T6",
-      "mass_kg": 0.2135,
+      "mass_kg": 0.3735,
       "com_mm": [
-        344.4,
+        339.4,
         120.0,
-        53.2
+        52.8
       ],
       "note": "upper-tube socket; carries the J3 stator on its -Z face"
     },
@@ -247,11 +247,11 @@
       ]
     },
     "L2_upper_arm": {
-      "mass_kg": 2.0355,
+      "mass_kg": 2.3615,
       "com_mm": [
-        306.3,
+        291.1,
         120.0,
-        29.0
+        32.2
       ]
     },
     "L3_forearm": {
@@ -295,6 +295,6 @@
       ]
     }
   },
-  "arm_total_kg": 8.4087,
+  "arm_total_kg": 8.7346,
   "z_upper_tube_mm": 80.0
 }

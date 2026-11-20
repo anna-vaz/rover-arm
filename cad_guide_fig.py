@@ -51,7 +51,7 @@ def draw(ax, view, prim, col):
         lo, hi = ((y0, y1) if view == "front" else (z0, z1))
         ax.add_patch(Rectangle((x0, lo), x1 - x0, hi - lo, **kw))
     elif k == "lug":
-        _, (z0, z1), (cx, cy), R, bx, Rb, mode = prim
+        _, (z0, z1), (cx, cy), R, bx, Rb, mode = prim[:7]
         if view == "front":
             if mode == "up":
                 pts = np.vstack([[[cx - R, 55], [cx + R, 55]],

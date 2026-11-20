@@ -2,16 +2,16 @@
   "L2": {
     "structure": [
       [
+        "lug_J2",
+        0.4278
+      ],
+      [
         "upper_tube",
         0.2999
       ],
       [
         "mount_J3",
-        0.2973
-      ],
-      [
-        "lug_J2",
-        0.309
+        0.4135
       ]
     ],
     "suppressed": [
@@ -54,29 +54,29 @@
     ],
     "expected_reaction_F_N": [
       -0.0,
-      78.2452,
+      80.5502,
       -0.0
     ],
     "expected_reaction_M_Nm": [
-      2.1134,
+      2.061,
       -0.0,
-      53.3693
+      53.8259
     ],
-    "structure_weight_N": 8.8901
+    "structure_weight_N": 11.1951
   },
   "L3": {
     "structure": [
       [
-        "lug_J3",
-        0.2428
+        "mount_J4",
+        0.1339
       ],
       [
         "fore_tube",
         0.1968
       ],
       [
-        "mount_J4",
-        0.1339
+        "lug_J3",
+        0.2428
       ]
     ],
     "suppressed": [

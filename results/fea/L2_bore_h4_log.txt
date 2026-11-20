@@ -1,25 +1,25 @@
-FEA L2_bore_h4  20/11/2026 12:19:21 AM
+FEA L2_bore_h4  20/11/2026 10:05:11 AM
 loads: SEAT 390,120,35,0,-67.883606,0,-2.432495,0,-24.848962 | HARNESS 200,120,80,0,-1.4715,0,0,0,0
-components: mount_J3, harness_upper, upper_tube, lug_J2, J3_module
+components: lug_J2, mount_J3, J3_module, upper_tube, harness_upper
   suppressed J3_module -> state 0
   suppressed harness_upper -> state 0
-structure mass (unsuppressed parts) 0.9062 kg -> weight 8.890 N
-fixture faces 1 (942 mm2), seat faces 1 (10041 mm2), harness faces 1 (53910 mm2)
+structure mass (unsuppressed parts) 1.1412 kg -> weight 11.195 N
+fixture faces 1 (942 mm2), seat faces 1 (10660 mm2), harness faces 1 (53910 mm2)
 fixture err 0
 gravity err 0 / end 0
 seat load (rigid): end-edit err 0; read back F (0.0000, -67.8836, 0.0000) M (-2.4325, 0.0000, -24.8490) at (390.00, 120.00, 35.00) unit 0, conn req 0
 harness load (distributed): end-edit err 0; read back F (0.0000, -1.4715, 0.0000) M (0.0000, 0.0000, 0.0000) at (200.00, 120.00, 80.00) unit 0, conn req 1
 tube mesh control 2 mm err 0
-mesh err 0, nodes 91028, elements 48888, 4 s
+mesh err 0, nodes 106950, elements 59189, 4 s
 solve err 0, 16 s
-max URES 0.41813 mm (node 26070); max von Mises 21.215 MPa (node 24018)
-GetNodes: 364112 values for 91028 nodes (stride 4); first: 1, 0.07, 0.12, 0.09, 2, 0.07, 0.11658, 0.0893969
+max URES 0.26203 mm (node 34263); max von Mises 21.383 MPa (node 56682)
+GetNodes: 427800 values for 106950 nodes (stride 4); first: 1, 0.07, 0.12, 0.09, 2, 0.07, 0.11658, 0.0893969
   node 1: table (70.000, 120.000, 90.000) vs GetNodeLocation (70.000, 120.000, 90.000) mm
-  node 45514: table (426.706, 153.951, 41.000) vs GetNodeLocation (426.706, 153.951, 41.000) mm
-  node 91028: table (330.000, 118.081, 112.944) vs GetNodeLocation (330.000, 118.081, 112.944) mm
-reaction array length 819252 (first 10: 1, 0, 0, 0, 1E-33, 0, 0, 0, 1E-33, 2)
+  node 53475: table (320.208, 156.000, 57.007) vs GetNodeLocation (320.208, 156.000, 57.007) mm
+  node 106950: table (330.000, 118.081, 112.944) vs GetNodeLocation (330.000, 118.081, 112.944) mm
+reaction array length 962550 (first 10: 1, 0, 0, 0, 1E-33, 0, 0, 0, 1E-33, 2)
 reaction nodes with force: 420
-  mount_J3: 11412 surface nodes, max vM 9.957 MPa
-  upper_tube: 27456 surface nodes, max vM 17.269 MPa
-  lug_J2: 11828 surface nodes, max vM 21.215 MPa
-done 20/11/2026 12:20:18 AM
+  lug_J2: 14170 surface nodes, max vM 13.184 MPa
+  mount_J3: 13694 surface nodes, max vM 21.383 MPa
+  upper_tube: 27456 surface nodes, max vM 13.407 MPa
+done 20/11/2026 10:06:14 AM

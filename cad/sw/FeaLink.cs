@@ -259,6 +259,24 @@ public static class FeaLink
             P("  " + kv.Key + ": " + pv.Length / 2 + " surface nodes, max vM " + Enumerable.Range(0, pv.Length / 2).Max(i => pv[2 * i + 1]).ToString("F3", IC) + " MPa");
         }
         File.WriteAllText(Path.Combine(feaDir, tag + "_vm.csv"), sbv.ToString());
+        {   // displacement of every surface node of every part (UX, UY, UZ) -> compliance map
+            var sba = new StringBuilder("part,node,x_mm,y_mm,z_mm,ux,uy,uz\n");
+            foreach (var kv in comps.Where(k => k.Value.GetSuppression2() != 0))
+            {
+                var faces = FacesOf(kv.Key).Cast<object>().ToArray();
+                var cc = new double[3][];
+                bool okc = true;
+                for (int c = 0; c < 3 && okc; c++)
+                {
+                    object o = res.GetDisplacementForEntities(c, 1, null, faces, 0, out err);
+                    if (o == null || o is DBNull) okc = false; else cc[c] = ToD(o);
+                }
+                if (!okc) { P("  no displacement for " + kv.Key); continue; }
+                for (int i = 0; i + 1 < cc[0].Length; i += 2)
+                    sba.Append(kv.Key + "," + (int)cc[0][i] + "," + XYZ((int)cc[0][i]) + "," + F(cc[0][i + 1]) + "," + F(cc[1][i + 1]) + "," + F(cc[2][i + 1]) + "\n");
+            }
+            File.WriteAllText(Path.Combine(feaDir, tag + "_disp_all.csv"), sba.ToString());
+        }
         // displacement of the seat faces (UX, UY, UZ) = how far the distal joint moves
         var sbd = new StringBuilder("node,x_mm,y_mm,z_mm,ux,uy,uz\n");
         var comp3 = new double[3][];

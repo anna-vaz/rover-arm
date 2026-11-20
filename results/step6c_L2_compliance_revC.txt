@@ -1,0 +1,13 @@
+L2_flange_h2.5: rigid-fit rotations [mrad] per station (theta_z = the sag-relevant one)
+  flange (clamped)                   n  7156  theta (-0.0001, +0.0000, -0.0004)
+  lug plate ring r<45                n  6050  theta (-0.0003, +0.0000, -0.0010)  step -0.0006
+  lug plate under neck X60..100      n  3912  theta (-0.3260, +0.0002, -0.0927)  step -0.0917
+  lug neck top Z 60..65              n   740  theta (-0.3206, +0.0105, -0.1928)  step -0.1001
+  lug socket X65..70 (stop wall)     n  4888  theta (-0.2387, -0.0001, -0.1461)  step +0.0467
+  tube X 95..105                     n  2400  theta (-0.2579, -0.0000, -0.3051)  step -0.1590
+  tube X 195..205                    n  2736  theta (-0.2961, -0.0000, -0.5388)  step -0.2336
+  tube X 295..305                    n  2394  theta (-0.3381, -0.0000, -0.7315)  step -0.1927
+  mount socket X330..335             n  4852  theta (-0.3566, -0.0001, -0.7743)  step -0.0428
+  mount neck Z 60..65                n   730  theta (-0.3636, -0.0012, -0.7760)  step -0.0017
+  mount plate under neck X300..340   n  2702  theta (-0.3610, -0.0000, -0.7973)  step -0.0213
+  mount seat ring r<45 (J3)          n  2879  theta (-0.3609, -0.0000, -0.7977)  step -0.0003

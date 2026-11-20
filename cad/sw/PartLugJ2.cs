@@ -7,6 +7,7 @@
 //   Socket : Right Plane circle D78 at (Y 120, Z 80), extruded X 65..95
 //   Bore   : Right Plane circle D70 at (Y 120, Z 80), cut X 70..95 (5 mm end wall at X 65..70
 //            is the tube stop)
+// REV C (step 6c stiffness fix): neck Y 84..156, 2 gussets, window filled, D20 cable hole built in.
 using System;
 using System.IO;
 using System.Collections.Generic;
@@ -71,8 +72,14 @@ public static class PartLugJ2
         sk.CreateArc(x0 + r, y0 + r, 0, x0, y0 + r, 0, x0 + r, y0, 0, 1);
     }
 
+    static double Env(string k, double d) { var v = System.Environment.GetEnvironmentVariable(k);
+        return string.IsNullOrEmpty(v) ? d : double.Parse(v, System.Globalization.CultureInfo.InvariantCulture); }
+
     public static void Run(string outDir)
     {
+        double NY0 = Env("RC_NY0", 84), NY1 = Env("RC_NY1", 156), GL = Env("RC_GL", 30), GZ = Env("RC_GZ", 66);
+        bool WIN = Env("RC_WIN", 0) > 0; double SX = Env("RC_SX", 0);
+        Console.WriteLine("rev C: neck Y " + NY0 + ".." + NY1 + ", gusset length " + GL + ", height " + GZ + ", window " + WIN);
         var sw = (SldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
         sw.Visible = true;
         doc = (ModelDoc2)sw.NewDocument(sw.GetUserPreferenceStringValue(8), 0, 0, 0);
@@ -94,7 +101,7 @@ public static class PartLugJ2
         sk.CreateLine(P2l[0] * mm, P2l[1] * mm, 0, P1l[0] * mm, P1l[1] * mm, 0);       // lower tangent
         sk.CreateArc(0, yc * mm, 0, P1l[0] * mm, P1l[1] * mm, 0, P1u[0] * mm, P1u[1] * mm, 0, -1); // big, left (CW)
         sk.CreateCircleByRadius(0, yc * mm, 0, 25 * mm);
-        Rounded(33 * mm, 104 * mm, 58 * mm, 136 * mm, 5 * mm);
+        if (WIN) Rounded(33 * mm, 104 * mm, 58 * mm, 136 * mm, 5 * mm);
         var skP = CloseSketch();
         var skObj = (Sketch)skP.GetSpecificFeature2();
         Console.WriteLine("plate sketch regions " + skObj.GetSketchRegionCount());
@@ -103,22 +110,57 @@ public static class PartLugJ2
         // ---------------- Neck (Right Plane: sketch x = -Z, sketch y = Y)
         ext.SelectByID2("Right Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
         sk.InsertSketch(true);
-        sk.CreateCornerRectangle(-80 * mm, 95 * mm, 0, -41 * mm, 145 * mm, 0);
-        Extrude(CloseSketch(), 30 * mm, 65 * mm, "Neck", false,
-                q => Math.Abs(q[1] - 0.080) < 1e-5 && q[3] > 0.05);
+        sk.CreateCornerRectangle(-80 * mm, NY0 * mm, 0, -41 * mm, NY1 * mm, 0);
+        Extrude(CloseSketch(), (30 + SX) * mm, 65 * mm, "Neck", false,
+                q => Math.Abs(q[1] - (80 + SX / 2) * mm) < 1e-5 && q[3] > 0.05);
 
         // ---------------- Socket
         ext.SelectByID2("Right Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
         sk.InsertSketch(true);
         sk.CreateCircleByRadius(-80 * mm, 120 * mm, 0, 39 * mm);
-        Extrude(CloseSketch(), 30 * mm, 65 * mm, "Socket", false, q => Math.Abs(q[1] - 0.080) < 1e-4 && q[3] > 0.07);
+        Extrude(CloseSketch(), (30 + SX) * mm, 65 * mm, "Socket", false, q => Math.Abs(q[1] - (80 + SX / 2) * mm) < 1e-4 && q[3] > 0.07);
+
+        // ---------------- Gussets (rev C): Top Plane sketch (x = X, y = -Z), extruded 6 mm in Y
+        foreach (double gy in new[] { NY0, NY1 - 6 })
+        {
+            double ga = 66, gb = 65 - GL;   // 1 mm into the neck
+            bool made = false;
+            foreach (double sz in new[] { -1.0, 1.0 })
+            {
+                if (made) break;
+                ext.SelectByID2("Top Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
+                sk.InsertSketch(true);
+                sk.CreateLine(ga * mm, sz * 41 * mm, 0, gb * mm, sz * 41 * mm, 0);
+                sk.CreateLine(gb * mm, sz * 41 * mm, 0, ga * mm, sz * GZ * mm, 0);
+                sk.CreateLine(ga * mm, sz * GZ * mm, 0, ga * mm, sz * 41 * mm, 0);
+                var gsk = CloseSketch();
+                try
+                {
+                    double xc = (2 * ga + gb) / 3, zc = (2 * 41 + GZ) / 3;
+                    Extrude(gsk, 6 * mm, gy * mm, "Gusset_Y" + gy, false,
+                        q => q[0] > 0 && Math.Abs(q[2] - (gy + 3) * mm) < 2e-4 && Math.Abs(q[3] - zc * mm) < 4e-3
+                             && Math.Abs(q[1] - xc * mm) < 4e-3);
+                    made = true;
+                }
+                catch (Exception) { doc.ClearSelection2(true); gsk.Select2(false, 0); doc.EditDelete(); }
+            }
+            if (!made) throw new Exception("gusset failed at Y " + gy);
+        }
 
         // ---------------- Bore (cut X 70..95)
         ext.SelectByID2("Right Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
         sk.InsertSketch(true);
         sk.CreateCircleByRadius(-80 * mm, 120 * mm, 0, 35 * mm);
-        Extrude(CloseSketch(), 25 * mm, 70 * mm, "Bore", true,
-                q => q[0] < 0 && Math.Abs(q[1] - 0.0825) < 1e-4 && Math.Abs(q[3] - 0.080) < 1e-3);
+        Extrude(CloseSketch(), (25 + SX) * mm, 70 * mm, "Bore", true,
+                q => q[0] < 0 && Math.Abs(q[1] - (82.5 + SX / 2) * mm) < 1e-4 && Math.Abs(q[3] - 0.080) < 1e-3);
+        doc.ClearSelection2(true);
+
+        // ---------------- D20 cable hole through the tube-stop wall X 65..70 (rev C: built in)
+        ext.SelectByID2("Right Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
+        sk.InsertSketch(true);
+        sk.CreateCircleByRadius(-80 * mm, 120 * mm, 0, 10 * mm);
+        Extrude(CloseSketch(), 5 * mm, 65 * mm, "CableHole", true,
+                q => q[0] < 0 && Math.Abs(q[1] - 0.0675) < 1e-4 && Math.Abs(q[3] - 0.080) < 1e-4);
         doc.ClearSelection2(true);
 
         ((PartDoc)doc).SetMaterialPropertyName2("", "SOLIDWORKS Materials", "6061-T6 (SS)");
